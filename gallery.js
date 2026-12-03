@@ -434,7 +434,7 @@
      --------------------------------------------------------- */
   const stageSections = $$("main > section");
 
-  if (isHomePage && stageSections.length && !reduceMotion) {
+  if (stageSections.length && !reduceMotion) {
     let rafId = 0;
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
     const states = stageSections.map(() => ({
@@ -464,22 +464,42 @@
 
         if (isLast && (top <= vh * 0.2 || atPageEnd)) {
           scale = 1; y = 0; z = 0; rx = 0; op = 1;
+        } else if (isHomePage) {
+          if (top > 0) {
+            const enter = clamp(top / vh, 0, 1);
+            const e = Math.pow(enter, 1.15);
+            scale = 1 - e * (isMobile ? 0.14 : 0.24);
+            y = e * (isMobile ? 48 : 90);
+            z = -e * (isMobile ? 80 : 180);
+            rx = -e * (isMobile ? 6 : 12);
+            op = 1 - Math.pow(enter, 1.2) * 0.92;
+          } else if (bottom < vh) {
+            const exit = clamp((vh - bottom) / vh, 0, 1);
+            const x = Math.pow(exit, 1.1);
+            scale = 1 - x * (isMobile ? 0.16 : 0.28);
+            y = x * vh * (isMobile ? 0.16 : 0.28);
+            z = -x * (isMobile ? 100 : 240);
+            rx = x * (isMobile ? 7 : 14);
+            op = 1 - Math.pow(exit, 1.15) * 0.95;
+          }
         } else if (top > 0) {
-          const enter = clamp(top / vh, 0, 1);
+          /* menu pages: the next section rises in as it enters, and stays
+             fully readable once it owns the viewport */
+          const enter = clamp((top - vh * 0.18) / (vh * 0.52), 0, 1);
           const e = Math.pow(enter, 1.15);
-          scale = 1 - e * (isMobile ? 0.14 : 0.24);
-          y = e * (isMobile ? 48 : 90);
-          z = -e * (isMobile ? 80 : 180);
-          rx = -e * (isMobile ? 6 : 12);
-          op = 1 - Math.pow(enter, 1.2) * 0.92;
-        } else if (bottom < vh) {
-          const exit = clamp((vh - bottom) / vh, 0, 1);
+          scale = 1 - e * (isMobile ? 0.1 : 0.16);
+          y = e * (isMobile ? 38 : 70);
+          z = -e * (isMobile ? 70 : 150);
+          rx = -e * (isMobile ? 5 : 9);
+          op = 1 - e * 0.9;
+        } else if (bottom < vh * 0.55) {
+          const exit = clamp((vh * 0.55 - bottom) / (vh * 0.55), 0, 1);
           const x = Math.pow(exit, 1.1);
-          scale = 1 - x * (isMobile ? 0.16 : 0.28);
-          y = x * vh * (isMobile ? 0.16 : 0.28);
-          z = -x * (isMobile ? 100 : 240);
-          rx = x * (isMobile ? 7 : 14);
-          op = 1 - Math.pow(exit, 1.15) * 0.95;
+          scale = 1 - x * (isMobile ? 0.12 : 0.2);
+          y = x * vh * (isMobile ? 0.12 : 0.2);
+          z = -x * (isMobile ? 90 : 200);
+          rx = x * (isMobile ? 6 : 11);
+          op = 1 - x * 0.9;
         }
 
         st.tScale = scale;
