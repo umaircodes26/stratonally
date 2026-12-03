@@ -222,18 +222,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .reveal.is-in { opacity: 1; transform: none; }
 
 /* Scroll reveals are reserved for the home page. */
-body:not(.home-page) .reveal {
+html:not(.home-page) .reveal {
   opacity: 1;
   transform: none;
   transition: none;
 }
-body:not(.home-page) .split .char > span {
+html:not(.home-page) .split .char > span {
   transform: none;
   opacity: 1;
   transition: none;
 }
-body:not(.home-page) .progress,
-body:not(.home-page) .to-top { display: none; }
+html:not(.home-page) .progress,
+html:not(.home-page) .to-top { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -2518,11 +2518,11 @@ body.is-loading .site-footer {
 /* ============================================================
    IMMERSIVE SCROLL-DRIVEN SECTION TRANSITIONS (3D DEPTH)
    ============================================================ */
-body.home-page main {
+html.home-page body.home-page main {
   perspective: 1400px;
   perspective-origin: 50% 50%;
 }
-body.home-page main > section {
+html.home-page body.home-page main > section {
   transform:
     translate3d(0, var(--stage-y, 0px), var(--stage-z, 0px))
     rotateX(var(--stage-rx, 0deg))
@@ -2533,10 +2533,10 @@ body.home-page main > section {
   backface-visibility: hidden;
 }
 @media (prefers-reduced-motion: reduce) {
-  body.home-page main {
+  html.home-page body.home-page main {
     perspective: none;
   }
-  body.home-page main > section {
+  html.home-page body.home-page main > section {
     transform: none !important;
     opacity: 1 !important;
   }

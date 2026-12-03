@@ -8,7 +8,7 @@
   const canvas = document.getElementById("galTerrain");
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isHomePage = document.body.classList.contains("home-page");
+  const isHomePage = document.documentElement.classList.contains("home-page");
 
   /* ---------------------------------------------------------
      1. Terrain field

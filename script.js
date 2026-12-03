@@ -6,7 +6,7 @@
   "use strict";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isHomePage = document.body.classList.contains("home-page");
+  const isHomePage = document.documentElement.classList.contains("home-page");
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
