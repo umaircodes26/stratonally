@@ -27,7 +27,7 @@
     } else {
       document.body.classList.add("is-locked", "is-loading");
       const start = performance.now();
-      const minDuration = 2600;
+      const minDuration = 1500;
       let pct = 0;
 
       const tickLoader = (now) => {
@@ -36,20 +36,23 @@
         const eased = timeRatio < 0.5
           ? 2 * timeRatio * timeRatio
           : 1 - Math.pow(-2 * timeRatio + 2, 2) / 2;
-        const cap = pageLoaded || elapsed > 3800 ? 100 : 96;
+        const cap = pageLoaded || elapsed > 2200 ? 100 : 96;
+        const arc = Math.min(cap, eased * cap) / 100;
         pct = Math.min(cap, Math.max(pct, Math.round(eased * cap)));
 
         if (loaderNum) loaderNum.textContent = `${pct}%`;
         if (loaderBar) loaderBar.style.width = `${pct}%`;
+        loader.style.setProperty("--sa-arc", arc.toFixed(4));
 
         if (pct < 100) {
           requestAnimationFrame(tickLoader);
         } else {
           window.setTimeout(() => {
+            loader.style.setProperty("--sa-arc", "1");
             loader.classList.add("is-done");
             document.body.classList.remove("is-locked", "is-loading");
             window.dispatchEvent(new Event("sa:ready"));
-          }, 320);
+          }, 240);
         }
       };
 
