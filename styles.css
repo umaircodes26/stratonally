@@ -889,22 +889,15 @@ body:not(.home-page) .to-top { display: none; }
   height: 50px;
   flex: 0 0 50px;
   border-radius: 50%;
-  background: rgba(217, 232, 221, 0.72);
-  border: 1px solid rgba(217, 232, 221, 0.25);
+  background: #0a120c;
+  border: 1px solid #6f9f3d;
   display: grid;
   place-items: center;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 700;
   font-size: 23px;
   line-height: 1;
-  color: transparent;
-  transition: border-color 0.35s ease, color 0.35s ease, background 0.35s ease, transform 0.35s var(--ease-out);
-}
-.person:hover .person-avatar {
-  border-color: rgba(173, 255, 66, 0.45);
-  color: #29944c;
-  background: #080f0a;
-  transform: scale(1.04);
+  color: #5fc97a;
 }
 .person .role {
   font-family: var(--font-mono);
