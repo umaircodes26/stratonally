@@ -28,7 +28,7 @@
         loader.classList.add("is-done");
         document.body.classList.remove("is-locked", "is-loading");
         window.dispatchEvent(new Event("sa:ready"));
-      }, 260);
+      }, 1500);
     };
 
     if (reduceMotion) {
@@ -36,15 +36,15 @@
     } else {
       document.body.classList.add("is-locked", "is-loading");
       const start = performance.now();
-      const minDuration = 1900;
+      const minDuration = 2600;
       let shown = 0;
       let settled = false;
 
       const tickLoader = (now) => {
         const elapsed = now - start;
         const t = Math.min(1, elapsed / minDuration);
-        /* easeInOutQuint — a weighty, deliberate climb */
-        const eased = t < 0.5 ? 16 * t ** 5 : 1 - Math.pow(-2 * t + 2, 5) / 2;
+        /* easeInOutSine — a steady, readable climb through every number */
+        const eased = (1 - Math.cos(Math.PI * t)) / 2;
         const cap = pageLoaded || elapsed > minDuration * 1.25 ? 100 : 96;
 
         /* never step backwards, so the readout stays clean */
