@@ -428,4 +428,59 @@
       }
     });
   }
+
+  /* ---------------------------------------------------------
+     5. Immersive scroll-driven section transitions
+     --------------------------------------------------------- */
+  const stageSections = $$("main > section");
+
+  if (isHomePage && stageSections.length && !reduceMotion) {
+    let stageQueued = false;
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+    const updateStageTransitions = () => {
+      const vh = window.innerHeight || 1;
+      const isMobile = window.innerWidth <= 760;
+
+      stageSections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        let scale = 1;
+        let y = 0;
+        let op = 1;
+        let blur = 0;
+
+        if (rect.top > 0) {
+          const enter = clamp(rect.top / vh, 0, 1);
+          scale = 1 - enter * (isMobile ? 0.03 : 0.06);
+          y = enter * (isMobile ? 20 : 36);
+          op = 1 - Math.pow(enter, 1.35) * 0.78;
+          blur = isMobile ? 0 : enter * 4;
+        } else if (rect.bottom < vh) {
+          const exit = clamp((vh - rect.bottom) / vh, 0, 1);
+          scale = 1 - exit * (isMobile ? 0.035 : 0.07);
+          y = -exit * (isMobile ? 18 : 28);
+          op = 1 - Math.pow(exit, 1.25) * 0.85;
+          blur = isMobile ? 0 : exit * 5;
+        }
+
+        sec.style.setProperty("--stage-scale", scale.toFixed(4));
+        sec.style.setProperty("--stage-y", `${y.toFixed(1)}px`);
+        sec.style.setProperty("--stage-op", op.toFixed(3));
+        sec.style.setProperty("--stage-blur", `${blur.toFixed(2)}px`);
+      });
+
+      stageQueued = false;
+    };
+
+    const queueStageTransitions = () => {
+      if (stageQueued) return;
+      stageQueued = true;
+      requestAnimationFrame(updateStageTransitions);
+    };
+
+    window.addEventListener("scroll", queueStageTransitions, { passive: true });
+    window.addEventListener("resize", queueStageTransitions);
+    window.addEventListener("sa:ready", updateStageTransitions, { once: true });
+    updateStageTransitions();
+  }
 })();

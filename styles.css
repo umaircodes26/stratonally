@@ -2433,3 +2433,26 @@ body.is-loading .site-footer {
     transition: none;
   }
 }
+
+/* ============================================================
+   IMMERSIVE SCROLL-DRIVEN SECTION TRANSITIONS
+   ============================================================ */
+body.home-page main > section {
+  transform: translate3d(0, var(--stage-y, 0px), 0) scale(var(--stage-scale, 1));
+  opacity: var(--stage-op, 1);
+  filter: blur(var(--stage-blur, 0px));
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+@media (max-width: 760px) {
+  body.home-page main > section {
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.home-page main > section {
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
