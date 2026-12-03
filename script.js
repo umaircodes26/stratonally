@@ -20,39 +20,46 @@
     let pageLoaded = document.readyState === "complete";
     window.addEventListener("load", () => { pageLoaded = true; }, { once: true });
 
-    if (reduceMotion) {
+    const settleLoader = () => {
+      loader.style.setProperty("--sa-arc", "1");
       if (loaderNum) loaderNum.textContent = "100%";
       if (loaderBar) loaderBar.style.width = "100%";
-      loader.classList.add("is-done");
+      window.setTimeout(() => {
+        loader.classList.add("is-done");
+        document.body.classList.remove("is-locked", "is-loading");
+        window.dispatchEvent(new Event("sa:ready"));
+      }, 260);
+    };
+
+    if (reduceMotion) {
+      settleLoader();
     } else {
       document.body.classList.add("is-locked", "is-loading");
       const start = performance.now();
-      const minDuration = 1500;
-      let pct = 0;
+      const minDuration = 1900;
+      let shown = 0;
+      let settled = false;
 
       const tickLoader = (now) => {
         const elapsed = now - start;
-        const timeRatio = Math.min(1, elapsed / minDuration);
-        const eased = timeRatio < 0.5
-          ? 2 * timeRatio * timeRatio
-          : 1 - Math.pow(-2 * timeRatio + 2, 2) / 2;
-        const cap = pageLoaded || elapsed > 2200 ? 100 : 96;
-        const arc = Math.min(cap, eased * cap) / 100;
-        pct = Math.min(cap, Math.max(pct, Math.round(eased * cap)));
+        const t = Math.min(1, elapsed / minDuration);
+        /* easeInOutQuint — a weighty, deliberate climb */
+        const eased = t < 0.5 ? 16 * t ** 5 : 1 - Math.pow(-2 * t + 2, 5) / 2;
+        const cap = pageLoaded || elapsed > minDuration * 1.25 ? 100 : 96;
+
+        /* never step backwards, so the readout stays clean */
+        shown = Math.max(shown, Math.min(cap, eased * cap));
+        const pct = Math.round(shown);
 
         if (loaderNum) loaderNum.textContent = `${pct}%`;
         if (loaderBar) loaderBar.style.width = `${pct}%`;
-        loader.style.setProperty("--sa-arc", arc.toFixed(4));
+        loader.style.setProperty("--sa-arc", (shown / 100).toFixed(4));
 
         if (pct < 100) {
           requestAnimationFrame(tickLoader);
-        } else {
-          window.setTimeout(() => {
-            loader.style.setProperty("--sa-arc", "1");
-            loader.classList.add("is-done");
-            document.body.classList.remove("is-locked", "is-loading");
-            window.dispatchEvent(new Event("sa:ready"));
-          }, 240);
+        } else if (!settled) {
+          settled = true;
+          settleLoader();
         }
       };
 
