@@ -2518,11 +2518,11 @@ body.is-loading .site-footer {
 /* ============================================================
    IMMERSIVE SCROLL-DRIVEN SECTION TRANSITIONS (3D DEPTH)
    ============================================================ */
-html.home-page body.home-page main {
+main {
   perspective: 1400px;
   perspective-origin: 50% 50%;
 }
-html.home-page body.home-page main > section {
+main > section {
   transform:
     translate3d(0, var(--stage-y, 0px), var(--stage-z, 0px))
     rotateX(var(--stage-rx, 0deg))
@@ -2533,10 +2533,10 @@ html.home-page body.home-page main > section {
   backface-visibility: hidden;
 }
 @media (prefers-reduced-motion: reduce) {
-  html.home-page body.home-page main {
+  main {
     perspective: none;
   }
-  html.home-page body.home-page main > section {
+  main > section {
     transform: none !important;
     opacity: 1 !important;
   }
