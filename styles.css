@@ -2435,14 +2435,22 @@ body.is-loading .site-footer {
 }
 
 /* ============================================================
-   IMMERSIVE SCROLL-DRIVEN SECTION TRANSITIONS
+   IMMERSIVE SCROLL-DRIVEN SECTION TRANSITIONS (3D DEPTH)
    ============================================================ */
+body.home-page main {
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+}
 body.home-page main > section {
-  transform: translate3d(0, var(--stage-y, 0px), 0) scale(var(--stage-scale, 1));
+  transform:
+    translate3d(0, var(--stage-y, 0px), var(--stage-z, 0px))
+    rotateX(var(--stage-rx, 0deg))
+    scale(var(--stage-scale, 1));
   opacity: var(--stage-op, 1);
   filter: blur(var(--stage-blur, 0px));
   transform-origin: center center;
-  will-change: transform, opacity;
+  transform-style: preserve-3d;
+  will-change: transform, opacity, filter;
 }
 @media (max-width: 760px) {
   body.home-page main > section {
@@ -2450,6 +2458,9 @@ body.home-page main > section {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  body.home-page main {
+    perspective: none;
+  }
   body.home-page main > section {
     transform: none !important;
     opacity: 1 !important;

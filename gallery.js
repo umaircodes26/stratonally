@@ -430,57 +430,125 @@
   }
 
   /* ---------------------------------------------------------
-     5. Immersive scroll-driven section transitions
+     5. Immersive scroll-driven section transitions (3D depth)
      --------------------------------------------------------- */
   const stageSections = $$("main > section");
 
   if (isHomePage && stageSections.length && !reduceMotion) {
-    let stageQueued = false;
+    let rafId = 0;
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const states = stageSections.map(() => ({
+      scale: 1, y: 0, z: 0, rx: 0, op: 1, blur: 0,
+      tScale: 1, tY: 0, tZ: 0, tRx: 0, tOp: 1, tBlur: 0,
+    }));
 
-    const updateStageTransitions = () => {
+    const computeTargets = () => {
       const vh = window.innerHeight || 1;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
       const isMobile = window.innerWidth <= 760;
 
-      stageSections.forEach((sec) => {
-        const rect = sec.getBoundingClientRect();
+      stageSections.forEach((sec, i) => {
+        const top = sec.offsetTop - scrollY;
+        const height = sec.offsetHeight || vh;
+        const bottom = top + height;
+        const st = states[i];
         let scale = 1;
         let y = 0;
+        let z = 0;
+        let rx = 0;
         let op = 1;
         let blur = 0;
 
-        if (rect.top > 0) {
-          const enter = clamp(rect.top / vh, 0, 1);
-          scale = 1 - enter * (isMobile ? 0.03 : 0.06);
-          y = enter * (isMobile ? 20 : 36);
-          op = 1 - Math.pow(enter, 1.35) * 0.78;
-          blur = isMobile ? 0 : enter * 4;
-        } else if (rect.bottom < vh) {
-          const exit = clamp((vh - rect.bottom) / vh, 0, 1);
-          scale = 1 - exit * (isMobile ? 0.035 : 0.07);
-          y = -exit * (isMobile ? 18 : 28);
-          op = 1 - Math.pow(exit, 1.25) * 0.85;
-          blur = isMobile ? 0 : exit * 5;
+        const isLast = i === stageSections.length - 1;
+        const atPageEnd = scrollY >= maxScroll - 24;
+
+        if (isLast && (top <= vh * 0.2 || atPageEnd)) {
+          // Keep the final section (e.g. #contact) crisp and flat once in view
+          scale = 1; y = 0; z = 0; rx = 0; op = 1; blur = 0;
+        } else if (top > 0) {
+          const enter = clamp(top / vh, 0, 1);
+          const e = Math.pow(enter, 1.15);
+          scale = 1 - e * (isMobile ? 0.14 : 0.24);
+          y = e * (isMobile ? 48 : 90);
+          z = -e * (isMobile ? 80 : 180);
+          rx = -e * (isMobile ? 6 : 12);
+          op = 1 - Math.pow(enter, 1.2) * 0.92;
+          blur = isMobile ? 0 : e * 8;
+        } else if (bottom < vh) {
+          const exit = clamp((vh - bottom) / vh, 0, 1);
+          const x = Math.pow(exit, 1.1);
+          scale = 1 - x * (isMobile ? 0.16 : 0.28);
+          y = x * vh * (isMobile ? 0.16 : 0.28);
+          z = -x * (isMobile ? 100 : 240);
+          rx = x * (isMobile ? 7 : 14);
+          op = 1 - Math.pow(exit, 1.15) * 0.95;
+          blur = isMobile ? 0 : x * 10;
         }
 
-        sec.style.setProperty("--stage-scale", scale.toFixed(4));
-        sec.style.setProperty("--stage-y", `${y.toFixed(1)}px`);
-        sec.style.setProperty("--stage-op", op.toFixed(3));
-        sec.style.setProperty("--stage-blur", `${blur.toFixed(2)}px`);
+        st.tScale = scale;
+        st.tY = y;
+        st.tZ = z;
+        st.tRx = rx;
+        st.tOp = op;
+        st.tBlur = blur;
+      });
+    };
+
+    const applyStates = (immediate = false) => {
+      let moving = false;
+      const ease = immediate ? 1 : 0.22;
+
+      stageSections.forEach((sec, i) => {
+        const st = states[i];
+        st.scale += (st.tScale - st.scale) * ease;
+        st.y += (st.tY - st.y) * ease;
+        st.z += (st.tZ - st.z) * ease;
+        st.rx += (st.tRx - st.rx) * ease;
+        st.op += (st.tOp - st.op) * ease;
+        st.blur += (st.tBlur - st.blur) * ease;
+
+        if (
+          Math.abs(st.tScale - st.scale) > 0.0008 ||
+          Math.abs(st.tY - st.y) > 0.2 ||
+          Math.abs(st.tZ - st.z) > 0.4 ||
+          Math.abs(st.tRx - st.rx) > 0.05 ||
+          Math.abs(st.tOp - st.op) > 0.002
+        ) {
+          moving = true;
+        }
+
+        sec.style.setProperty("--stage-scale", st.scale.toFixed(4));
+        sec.style.setProperty("--stage-y", `${st.y.toFixed(1)}px`);
+        sec.style.setProperty("--stage-z", `${st.z.toFixed(1)}px`);
+        sec.style.setProperty("--stage-rx", `${st.rx.toFixed(2)}deg`);
+        sec.style.setProperty("--stage-op", st.op.toFixed(3));
+        sec.style.setProperty("--stage-blur", `${st.blur.toFixed(2)}px`);
       });
 
-      stageQueued = false;
+      if (moving && !immediate) {
+        rafId = requestAnimationFrame(() => applyStates(false));
+      } else {
+        rafId = 0;
+      }
     };
 
-    const queueStageTransitions = () => {
-      if (stageQueued) return;
-      stageQueued = true;
-      requestAnimationFrame(updateStageTransitions);
+    const onStageScroll = () => {
+      computeTargets();
+      if (!rafId) rafId = requestAnimationFrame(() => applyStates(false));
     };
 
-    window.addEventListener("scroll", queueStageTransitions, { passive: true });
-    window.addEventListener("resize", queueStageTransitions);
-    window.addEventListener("sa:ready", updateStageTransitions, { once: true });
-    updateStageTransitions();
+    window.addEventListener("scroll", onStageScroll, { passive: true });
+    window.addEventListener("resize", () => {
+      computeTargets();
+      applyStates(true);
+    });
+    window.addEventListener("sa:ready", () => {
+      computeTargets();
+      applyStates(true);
+    }, { once: true });
+
+    computeTargets();
+    applyStates(true);
   }
 })();
