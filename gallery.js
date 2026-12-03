@@ -438,8 +438,8 @@
     let rafId = 0;
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
     const states = stageSections.map(() => ({
-      scale: 1, y: 0, z: 0, rx: 0, op: 1, blur: 0,
-      tScale: 1, tY: 0, tZ: 0, tRx: 0, tOp: 1, tBlur: 0,
+      scale: 1, y: 0, z: 0, rx: 0, op: 1,
+      tScale: 1, tY: 0, tZ: 0, tRx: 0, tOp: 1,
     }));
 
     const computeTargets = () => {
@@ -458,14 +458,12 @@
         let z = 0;
         let rx = 0;
         let op = 1;
-        let blur = 0;
 
         const isLast = i === stageSections.length - 1;
         const atPageEnd = scrollY >= maxScroll - 24;
 
         if (isLast && (top <= vh * 0.2 || atPageEnd)) {
-          // Keep the final section (e.g. #contact) crisp and flat once in view
-          scale = 1; y = 0; z = 0; rx = 0; op = 1; blur = 0;
+          scale = 1; y = 0; z = 0; rx = 0; op = 1;
         } else if (top > 0) {
           const enter = clamp(top / vh, 0, 1);
           const e = Math.pow(enter, 1.15);
@@ -474,7 +472,6 @@
           z = -e * (isMobile ? 80 : 180);
           rx = -e * (isMobile ? 6 : 12);
           op = 1 - Math.pow(enter, 1.2) * 0.92;
-          blur = isMobile ? 0 : e * 8;
         } else if (bottom < vh) {
           const exit = clamp((vh - bottom) / vh, 0, 1);
           const x = Math.pow(exit, 1.1);
@@ -483,7 +480,6 @@
           z = -x * (isMobile ? 100 : 240);
           rx = x * (isMobile ? 7 : 14);
           op = 1 - Math.pow(exit, 1.15) * 0.95;
-          blur = isMobile ? 0 : x * 10;
         }
 
         st.tScale = scale;
@@ -491,13 +487,12 @@
         st.tZ = z;
         st.tRx = rx;
         st.tOp = op;
-        st.tBlur = blur;
       });
     };
 
     const applyStates = (immediate = false) => {
       let moving = false;
-      const ease = immediate ? 1 : 0.22;
+      const ease = immediate ? 1 : 0.18;
 
       stageSections.forEach((sec, i) => {
         const st = states[i];
@@ -506,7 +501,6 @@
         st.z += (st.tZ - st.z) * ease;
         st.rx += (st.tRx - st.rx) * ease;
         st.op += (st.tOp - st.op) * ease;
-        st.blur += (st.tBlur - st.blur) * ease;
 
         if (
           Math.abs(st.tScale - st.scale) > 0.0008 ||
@@ -523,7 +517,6 @@
         sec.style.setProperty("--stage-z", `${st.z.toFixed(1)}px`);
         sec.style.setProperty("--stage-rx", `${st.rx.toFixed(2)}deg`);
         sec.style.setProperty("--stage-op", st.op.toFixed(3));
-        sec.style.setProperty("--stage-blur", `${st.blur.toFixed(2)}px`);
       });
 
       if (moving && !immediate) {
