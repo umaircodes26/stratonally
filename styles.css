@@ -889,22 +889,22 @@ body:not(.home-page) .to-top { display: none; }
   height: 50px;
   flex: 0 0 50px;
   border-radius: 50%;
-  background: #080f0a;
-  border: 1px solid rgba(173, 255, 66, 0.35);
+  background: rgba(217, 232, 221, 0.72);
+  border: 1px solid rgba(217, 232, 221, 0.25);
   display: grid;
   place-items: center;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 700;
   font-size: 23px;
   line-height: 1;
-  color: #29944c;
+  color: transparent;
   transition: border-color 0.35s ease, color 0.35s ease, background 0.35s ease, transform 0.35s var(--ease-out);
 }
 .person:hover .person-avatar {
-  border-color: var(--brand);
-  color: var(--brand);
-  background: rgba(173, 255, 66, 0.1);
-  transform: scale(1.06);
+  border-color: rgba(173, 255, 66, 0.45);
+  color: #29944c;
+  background: #080f0a;
+  transform: scale(1.04);
 }
 .person .role {
   font-family: var(--font-mono);
