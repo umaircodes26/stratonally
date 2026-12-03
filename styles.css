@@ -884,6 +884,27 @@ body:not(.home-page) .to-top { display: none; }
   filter: none;
   border-color: var(--br-strong);
 }
+.person-avatar {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 50%;
+  background: rgba(8, 13, 10, 0.92);
+  border: 1px solid rgba(173, 255, 66, 0.36);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1;
+  color: var(--brand);
+  transition: border-color 0.35s ease, background 0.35s ease, transform 0.35s var(--ease-out);
+}
+.person:hover .person-avatar {
+  border-color: var(--brand);
+  background: rgba(173, 255, 66, 0.12);
+  transform: scale(1.06);
+}
 .person .role {
   font-family: var(--font-mono);
   font-size: 12px;
