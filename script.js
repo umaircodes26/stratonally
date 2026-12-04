@@ -342,11 +342,26 @@
   const menuOverlay = $("#menuOverlay");
   const menuClose = $("#menuClose");
 
+  /* the animated particle-wave terrain is the menu background: remember where
+     it lives so it can be handed back to the page when the menu closes */
+  const terrain = $("#galTerrain");
+  const terrainHome = terrain
+    ? { parent: terrain.parentElement, next: terrain.nextSibling }
+    : null;
+
   function setMenu(open) {
     if (!menuOverlay || !menuBtn) return;
     menuOverlay.classList.toggle("is-open", open);
     document.body.classList.toggle("is-locked", open);
     menuBtn.setAttribute("aria-expanded", String(open));
+
+    if (terrain && terrainHome) {
+      if (open && terrain.parentElement !== menuOverlay) {
+        menuOverlay.insertBefore(terrain, menuOverlay.firstChild);
+      } else if (!open && terrain.parentElement === menuOverlay) {
+        terrainHome.parent.insertBefore(terrain, terrainHome.next);
+      }
+    }
     if (open) {
       const first = $("a", menuOverlay);
       first?.focus({ preventScroll: true });
