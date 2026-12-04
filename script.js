@@ -363,8 +363,10 @@
       }
     }
     if (open) {
-      const first = $("a", menuOverlay);
-      first?.focus({ preventScroll: true });
+      /* focus the dialog itself, so the first link does not get a focus box
+         drawn over the menu */
+      menuOverlay.setAttribute("tabindex", "-1");
+      menuOverlay.focus({ preventScroll: true });
     } else {
       menuBtn.focus({ preventScroll: true });
     }

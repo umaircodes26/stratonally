@@ -1798,6 +1798,11 @@ body:not(.home-page) .to-top {
     pointer-events: auto;
 }
 
+.menu-overlay:focus,
+.menu-overlay:focus-visible {
+    outline: none;
+}
+
 /* the home page particle-wave canvas is moved into the overlay while it is
    open, so the menu sits on that animated background only */
 .menu-overlay .gal-terrain {
