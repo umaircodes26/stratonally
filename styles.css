@@ -4590,6 +4590,10 @@ html.home-page #work .gal-caption {
     text-align: left;
 }
 
+.about-page .office-tabs[role="tablist"] {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .office-name,
 .office-preview {
     display: block;
@@ -4597,9 +4601,10 @@ html.home-page #work .gal-caption {
 
 .office-name {
     font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 600;
+    font-size: clamp(3rem, 5.6vw, 6.4rem);
+    font-weight: 400;
     margin-bottom: 8px;
+    overflow-wrap: anywhere;
 }
 
 .office-preview {
