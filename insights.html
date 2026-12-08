@@ -13,9 +13,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="preload" href="assets/fonts/OverusedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612041610">
+<link rel="stylesheet" href="styles.css?v=20261208">
 </head>
-<body class="home-page gal-page">
+<body class="home-page gal-page insights-page">
 
 <div class="sa-loader" id="saLoader" aria-hidden="true">
   <div class="sa-loader-logo"><span class="sa-loader-ring" aria-hidden="true"></span><img src="assets/animatelogo.png" alt="Straton Ally"></div>
@@ -79,7 +79,7 @@
   <section class="gal-stage gal-intro" id="top" aria-labelledby="hero-title">
     <p class="stage-kicker mono"><span>07 / Insights</span><span>How we decide</span></p>
     <h1 class="gal-word display" id="hero-title"><span class="split" data-split>The right tools.</span></h1>
-    <p class="gal-note mono reveal">Technology choices should make the product clearer, the team faster and the system easier to operate.</p>
+    <p class="gal-note mono reveal">Technology choices should make the product clearer, the team faster and the system easier to operate. These notes frame the decisions we make before code becomes commitment.</p>
     <div class="gal-intro-bottom">
       <h2 class="gal-word display"><span class="split" data-split data-delay="140">For the right reasons.</span></h2>
       <div class="gal-meta-row">
@@ -153,25 +153,25 @@
         </div>
         <span class="mono">04 notes</span>
       </div>
-      <div class="insight-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+      <div class="insight-grid insight-notes">
         <article class="insight reveal">
           <span class="k">Product systems</span>
-          <h3 style="font-size:clamp(18px,1.5vw,22px);">When a dashboard becomes the product</h3>
+          <h3>When a dashboard becomes the product</h3>
           <p>How internal tools turn into strategic systems when they own approvals, data and decisions.</p>
         </article>
         <article class="insight reveal">
           <span class="k">Commerce</span>
-          <h3 style="font-size:clamp(18px,1.5vw,22px);">The problem with disconnected storefronts</h3>
+          <h3>The problem with disconnected storefronts</h3>
           <p>Why catalog, content, inventory and reporting need one operational model.</p>
         </article>
         <article class="insight reveal">
           <span class="k">Engineering</span>
-          <h3 style="font-size:clamp(18px,1.5vw,22px);">Performance is a business feature</h3>
+          <h3>Performance is a business feature</h3>
           <p>Speed affects trust, conversion, support cost and how confidently teams can scale.</p>
         </article>
         <article class="insight reveal">
           <span class="k">Operations</span>
-          <h3 style="font-size:clamp(18px,1.5vw,22px);">Why handoff is part of the product</h3>
+          <h3>Why handoff is part of the product</h3>
           <p>Release notes, ownership, training and support paths decide whether a system keeps working after launch.</p>
         </article>
       </div>
@@ -179,7 +179,7 @@
 
     <div style="margin-top:clamp(40px,5vw,64px);display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;">
       <div>
-        <p class="label">Use judgment</p>
+        <p class="label insight-contact-label">Use judgment</p>
         <h3 class="h-md display split" data-split style="margin-top:16px;">The right stack is the one your team can operate.</h3>
       </div>
       <a class="arrow-link" href="contact.html"><span>Start a Project</span><span class="arw" aria-hidden="true">↗</span></a>
@@ -334,9 +334,9 @@
     <div class="footer-col">
       <h5>Contact</h5>
       <ul>
-        <li><a href="mailto:info@stratonally.com">info@stratonally.com</a></li>
-        <li><a href="tel:+12139930155">+1 (213) 993-0155</a></li>
-        <li><span>15301 Ventura Blvd, Sherman Oaks, CA 91403, USA</span></li>
+        <li><span class="footer-contact-label">Email</span> <a href="mailto:info@stratonally.com">info@stratonally.com</a></li>
+        <li><span class="footer-contact-label">Phone</span> <a href="tel:+12139930155">+1 (213) 993-0155</a></li>
+        <li><span class="footer-contact-label">Studio</span> <span>15301 Ventura Blvd, Sherman Oaks, CA 91403, USA</span></li>
       </ul>
     </div>
   </div>
@@ -344,6 +344,7 @@
   <div class="footer-bottom">
     <span>© <span id="year">2026</span> Straton Ally</span>
     <div class="links">
+      <span class="footer-policy-label">Policies</span>
       <a href="privacy-policy.html">Privacy Policy</a>
       <a href="refund-policy.html">Refund Policy</a>
       <a href="#top">Back to top ↑</a>

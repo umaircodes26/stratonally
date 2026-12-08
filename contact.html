@@ -13,9 +13,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="preload" href="assets/fonts/OverusedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612041610">
+<link rel="stylesheet" href="styles.css?v=20261208">
 </head>
-<body class="home-page gal-page">
+<body class="home-page gal-page contact-page">
 
 <div class="sa-loader" id="saLoader" aria-hidden="true">
   <div class="sa-loader-logo"><span class="sa-loader-ring" aria-hidden="true"></span><img src="assets/animatelogo.png" alt="Straton Ally"></div>
@@ -78,10 +78,10 @@
 
   <section class="gal-stage gal-intro" id="top" aria-labelledby="hero-title">
     <p class="stage-kicker mono"><span>08 / Start a Project</span><span>We will shape the path</span></p>
-    <h1 class="gal-word display" id="hero-title"><span class="split" data-split>Bring the</span></h1>
+    <h1 class="gal-word display" id="hero-title"><span class="split" data-split>Bring the messy brief.</span></h1>
     <p class="gal-note mono reveal">Tell us what needs to work, what already exists and where the pressure is. We will come back with a clear first conversation, not a generic pitch.</p>
     <div class="gal-intro-bottom">
-      <h2 class="gal-word display"><span class="split" data-split data-delay="140">Messy brief.</span></h2>
+      <h2 class="gal-word display"><span class="split" data-split data-delay="140">We will shape the path.</span></h2>
       <div class="gal-meta-row">
         <a class="arrow-link" href="#contact"><span>Scroll to start</span><span class="arw" aria-hidden="true">↓</span></a>
         <button class="gal-share mono" type="button" id="galShare">Share</button>
@@ -92,12 +92,12 @@
 
 <section class="contact" id="contact">
     <div class="eyebrow-row">
-      <p class="label">08 / Project inquiry</p>
+      <p class="label">Project intake</p>
       <p class="mono">Bring the messy brief</p>
     </div>
 
     <div class="contact-head">
-      <h2 class="h-xl display split" data-split>What should we build next?</h2>
+      <h2 class="h-xl display split" data-split>One focused note is enough to start.</h2>
       <p class="lede reveal" style="margin-top:24px;max-width:56ch;">Start with the problem worth solving. Outline your project in three short steps and save a brief for your first conversation.</p>
     </div>
 
@@ -121,7 +121,7 @@
         </div>
         <div class="contact-detail">
           <span class="k">Offices</span>
-          <span>Karachi and Faisalabad. One delivery standard.</span>
+          <h3 class="contact-office-heading">Karachi and Faisalabad. One delivery standard.</h3>
         </div>
         <div class="social-row" aria-label="Straton Ally on social platforms">
           <a href="https://wa.me/12139930155" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></a>
@@ -168,9 +168,9 @@
 
         <fieldset data-form-step="1" data-step-title="The project">
           <legend>The project</legend>
-          <label>Project Type
+          <label>Project type
             <select name="project" required>
-              <option value="">Select one</option>
+              <option value="">Choose one</option>
               <option>Website</option>
               <option>Web Application</option>
               <option>Mobile Application</option>
@@ -179,23 +179,28 @@
               <option>HRM</option>
               <option>E-commerce</option>
               <option>Product Design</option>
-                              <option>Other</option>
-              </select>
-            </label>
-            <label>Budget range
-              <select name="budget">
-                <option value="">Prefer to discuss</option>
-                <option>Under $5k</option>
-                <option>$5k–$15k</option>
-                <option>$15k–$40k</option>
-                <option>$40k+</option>
-              </select>
-            </label>
-          </fieldset>
+              <option>Other</option>
+              <option>Website or brand platform</option>
+              <option>Web or mobile app</option>
+              <option>CRM, ERP or internal system</option>
+              <option>Automation, data or DevOps</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <label>Budget range
+            <select name="budget">
+              <option value="">Prefer to discuss</option>
+              <option>Under $5k</option>
+              <option>$5k–$15k</option>
+              <option>$15k–$40k</option>
+              <option>$40k+</option>
+            </select>
+          </label>
+        </fieldset>
 
         <fieldset data-form-step="2" data-step-title="The ambition">
           <legend>The ambition</legend>
-          <label>Project Description
+          <label>What needs to change?
             <textarea name="description" rows="5" placeholder="Describe the problem, goals, timeline or key integrations..." required></textarea>
           </label>
         </fieldset>
@@ -279,9 +284,9 @@
     <div class="footer-col">
       <h5>Contact</h5>
       <ul>
-        <li><a href="mailto:info@stratonally.com">info@stratonally.com</a></li>
-        <li><a href="tel:+12139930155">+1 (213) 993-0155</a></li>
-        <li><span>15301 Ventura Blvd, Sherman Oaks, CA 91403, USA</span></li>
+        <li><span class="footer-contact-label">Email</span> <a href="mailto:info@stratonally.com">info@stratonally.com</a></li>
+        <li><span class="footer-contact-label">Phone</span> <a href="tel:+12139930155">+1 (213) 993-0155</a></li>
+        <li><span class="footer-contact-label">Studio</span> <span>15301 Ventura Blvd, Sherman Oaks, CA 91403, USA</span></li>
       </ul>
     </div>
   </div>
@@ -289,6 +294,7 @@
   <div class="footer-bottom">
     <span>© <span id="year">2026</span> Straton Ally</span>
     <div class="links">
+      <span class="footer-policy-label">Policies</span>
       <a href="privacy-policy.html">Privacy Policy</a>
       <a href="refund-policy.html">Refund Policy</a>
       <a href="#top">Back to top ↑</a>

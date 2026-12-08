@@ -3798,3 +3798,630 @@ body.home-page main>section {
         grid-row: 5;
     }
 }
+
+/* Reference typography, applied to the existing components. */
+.skip-link,
+.menu-btn {
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.menu-overlay nav a {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 400;
+}
+
+.policy-page .header-side.right .header-link {
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+.footer-col h5,
+.footer-policy-label {
+    font-size: 0.72rem;
+    font-weight: 400;
+}
+
+.footer-col a,
+.footer-col a span,
+.footer-bottom a[href$="-policy.html"] {
+    font-size: 0.92rem;
+    font-weight: 400;
+}
+
+.footer-col li:has(.footer-contact-label) :is(a, span) {
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.footer-col li .footer-contact-label {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.footer-bottom .links {
+    flex-wrap: wrap;
+}
+
+.gal-intro .gal-word {
+    font-size: var(--hero-title-size, clamp(3.7rem, 5.7vw, 7rem));
+    font-weight: 400;
+}
+
+.gal-intro .gal-note {
+    font-size: var(--hero-copy-size, clamp(1rem, 1.16vw, 1.14rem));
+}
+
+html.home-page .gal-intro h1 {
+    font-size: clamp(6rem, 12vw, 12rem);
+    font-weight: 600;
+}
+
+html.home-page .gal-intro h2 {
+    font-size: clamp(3.5rem, 7.2vw, 7.6rem);
+}
+
+html.home-page .gal-intro {
+    --hero-copy-size: clamp(1rem, 1.25vw, 1.2rem);
+}
+
+html.home-page .stage-kicker,
+html.home-page .gal-intro .gal-meta-row > .mono:not(button),
+html.home-page .gal-scroll-cue {
+    font-size: 0.7rem;
+}
+
+html.home-page .gal-meta-row a[href="#contact"] {
+    font-size: 0.86rem;
+}
+
+html.home-page .gal-scroll-cue .arw {
+    font-size: 1.1rem;
+}
+
+:is(.services-page, .work-page) .gal-meta-row .arrow-link {
+    font-size: 0.75rem;
+}
+
+.services-page .gal-intro {
+    --hero-copy-size: clamp(0.95rem, 1.2vw, 1.15rem);
+}
+
+.work-page .gal-intro {
+    --hero-copy-size: clamp(1rem, 1.3vw, 1.2rem);
+}
+
+.work-page .gal-intro h1 {
+    font-size: clamp(5.1rem, 10vw, 11rem);
+    font-weight: 600;
+}
+
+.work-page .gal-intro h2 {
+    font-size: clamp(3.3rem, 6.4vw, 7.2rem);
+}
+
+.about-page .gal-intro {
+    --hero-title-size: clamp(3rem, 6.8vw, 5rem);
+    --hero-copy-size: 0.98rem;
+}
+
+.contact-page .gal-intro {
+    --hero-copy-size: 0.95rem;
+}
+
+:is(.solutions-page, .insights-page, .about-page) .stage-kicker > span:first-child {
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.contact-page .stage-kicker > span:first-child,
+.contact-page #contact .label {
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+:is(.services-page, .work-page) .stage-kicker > span:first-child {
+    font-size: 0.75rem;
+}
+
+html.home-page .gal-panel-stage .label,
+html.home-page .gal-index .label,
+:is(.about-page, .work-page) #process .label {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+html.home-page .gal-word--md,
+:is(.about-page, .work-page) #process .h-lg {
+    font-size: clamp(2.6rem, 5.5vw, 6rem);
+    font-weight: 400;
+}
+
+html.home-page #about :is(.gal-word--md, .lede) {
+    font-size: clamp(2.7rem, 5vw, 5.5rem);
+    font-weight: 400;
+}
+
+html.home-page #about .body-copy {
+    font-size: 1.05rem;
+}
+
+html.home-page #solutions .gal-word--md {
+    font-size: clamp(2.6rem, 4.5vw, 4.5rem);
+}
+
+html.home-page #solutions .body-copy,
+html.home-page #contact .lede {
+    font-size: 1.125rem;
+}
+
+html.home-page #solutions .gal-glass-card h3 {
+    font-size: 1.7rem;
+    font-weight: 400;
+}
+
+html.home-page #solutions .gal-glass-card p {
+    font-size: 0.95rem;
+}
+
+html.home-page [aria-labelledby="galCapabilitiesIndex"] .gal-card h3 {
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    font-weight: 400;
+}
+
+html.home-page .gal-card-body p,
+html.home-page #process :is(.lede, .gal-glass-card p),
+html.home-page #insights :is(.body-copy, .gal-glass-card p),
+:is(.about-page, .work-page) #process :is(.lede, .step p) {
+    font-size: 1rem;
+}
+
+html.home-page .gal-tag-list li {
+    font-size: 0.75rem;
+}
+
+html.home-page [aria-labelledby="galCapabilitiesIndex"] .gal-card-head .mono {
+    font-size: 0.875rem;
+}
+
+html.home-page [aria-labelledby="galWorkIndex"] .gal-card h3 {
+    font-size: clamp(1.3rem, 2.5vw, 2.2rem);
+    font-weight: 400;
+}
+
+html.home-page [aria-labelledby="galWorkIndex"] .gal-card-bar em {
+    font-size: 0.65rem;
+}
+
+html.home-page [aria-labelledby="galWorkIndex"] .gal-card-head .mono {
+    font-size: 0.75rem;
+}
+
+html.home-page #process .gal-glass-card h3,
+:is(.about-page, .work-page) #process .step .t {
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+html.home-page #process .gal-glass-card .num,
+:is(.about-page, .work-page) #process .step .n,
+html.home-page #insights .gal-glass-card .num {
+    font-size: 0.8rem;
+}
+
+html.home-page #insights .gal-glass-card h3 {
+    font-size: clamp(2.5rem, 4.2vw, 4.5rem);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+html.home-page #contact .gal-word--md {
+    font-size: clamp(3rem, 5.8vw, 6rem);
+}
+
+.gal-inquiry-form .gal-form-heading,
+.gal-inquiry-form .gal-form-note,
+.gal-inquiry-form .gal-form-status {
+    font-size: 0.75rem;
+}
+
+.gal-inquiry-form :is(legend, .gal-btn-primary, .gal-btn-ghost) {
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.gal-inquiry-form :is(label, input, select, textarea) {
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+.services-page #services :is(.about-split h3, .row h3, .section-head h3),
+.solutions-page #solutions article.solution-card h3,
+.insights-page #insights .insight-grid:not(.insight-notes) .insight h3,
+.contact-page .next-steps h4 {
+    font-size: var(--service-heading-size, clamp(2.05rem, 3vw, 3.6rem));
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.services-page #services :is(.desc, .about-split .body-copy) {
+    font-size: clamp(0.95rem, 1.08vw, 1.08rem);
+}
+
+.services-page #services :is(.label, .row .idx) {
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+.services-page #services .tag {
+    font-size: 0.68rem;
+}
+
+.services-page #services .arrow-link,
+.solutions-page .solution-contact .arrow-link,
+:is(.insights-page, .about-page, .work-page) main .arrow-link {
+    font-size: 0.75rem;
+}
+
+
+:is(.solutions-page, .insights-page, .contact-page) {
+    --section-title-size: clamp(2.8rem, 4.7vw, 5.8rem);
+}
+
+.solutions-page #solutions :is(.h-md, .h-sm),
+.insights-page #insights :is(.h-md, .h-sm),
+.contact-page #contact :is(.h-xl, .h-sm, .contact-office-heading) {
+    font-size: var(--section-title-size);
+    font-weight: 400;
+}
+
+:is(.solutions-page, .insights-page) :is(.solution-card p, .insight p, .principle p, .about-split .body-copy) {
+    font-size: clamp(0.96rem, 1.02vw, 1.08rem);
+}
+
+.solutions-page .solution-card .tag {
+    font-size: 0.76rem;
+}
+
+.solutions-page #solutions div.solution-card h3 {
+    font-size: clamp(1.8rem, 2.65vw, 3.1rem);
+    font-weight: 400;
+}
+
+.solutions-page .solution-card .num {
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.solutions-page .solution-contact .label,
+.insights-page #insights .insight-contact-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.work-page #work .section-head h2 {
+    font-size: clamp(4rem, 7vw, 8rem);
+    font-weight: 400;
+}
+
+.work-page .work-card h3 {
+    font-size: clamp(1.9rem, 3vw, 3rem);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.work-page .work-card .meta,
+.work-page #work .eyebrow-row :is(.label, .mono),
+.work-page .section-intro .label {
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+.work-page .work-card p {
+    font-size: 0.88rem;
+}
+
+.work-page .work-card .tag {
+    font-size: 0.62rem;
+}
+
+.work-page #work .section-head .mono {
+    font-size: 0.78rem;
+}
+
+.work-page .section-intro h3 {
+    font-size: clamp(3.3rem, 8vw, 8rem);
+    font-weight: 400;
+}
+
+.work-page .section-intro .body-copy,
+.contact-page #contact :is(.lede, .contact-detail a, .office p, .next-steps p) {
+    font-size: 1rem;
+}
+
+.about-page #about .section-head h2 {
+    font-size: var(--hero-title-size, clamp(3rem, 6.8vw, 5rem));
+    font-weight: 400;
+}
+
+.about-page #about .h-sm {
+    font-size: clamp(3.4rem, 5.8vw, 6.8rem);
+    font-weight: 400;
+}
+
+.about-page #about .about-split .h-md {
+    font-size: clamp(3.4rem, 5.6vw, 6.6rem);
+    font-weight: 400;
+}
+
+.about-page #about .h-md {
+    font-size: clamp(3.2rem, 5.4vw, 6.4rem);
+    font-weight: 400;
+}
+
+.about-page #about :is(.lede, .body-copy, .step p, .counter p) {
+    font-size: 0.98rem;
+}
+
+.about-page #about .about-split:has(.team-grid) .body-copy {
+    font-size: 1.02rem;
+}
+
+.about-page #about .step .t {
+    font-size: clamp(1.9rem, 2.4vw, 3rem);
+    font-weight: 400;
+}
+
+.about-page #about .label {
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.about-page .person .name {
+    font-size: clamp(2.1rem, 3.2vw, 3.7rem);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.about-page .person .role {
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.insights-page #insights :is(.principle h4, .insight-notes .insight h3) {
+    font-size: clamp(1.95rem, 2.85vw, 3.3rem);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.contact-page .contact-office-heading {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.contact-page .gal-inquiry-form :is(input, select, textarea) {
+    font-size: 1rem;
+}
+
+.contact-page .gal-inquiry-form label {
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.policy-page .legal-hero h1 {
+    font-size: clamp(2.65rem, 3.9vw, 4.9rem);
+    font-weight: 400;
+}
+
+.policy-page .legal-hero .lede {
+    font-size: clamp(1rem, 1.15vw, 1.15rem);
+}
+
+.policy-page .legal-hero :is(.label, .mono) {
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.policy-page .legal-meta .arrow-link,
+.policy-page .legal-content :is(p, li) {
+    font-size: 1rem;
+}
+
+.policy-page .legal-content h2 {
+    font-size: clamp(1.75rem, 2.4vw, 2.85rem);
+    font-weight: 400;
+}
+
+.policy-page .legal-content h3 {
+    font-size: clamp(1.25rem, 1.55vw, 1.65rem);
+    font-weight: 400;
+}
+
+@media (max-width: 980px) {
+    .gal-intro {
+        --hero-title-size: clamp(3.2rem, 8.2vw, 5.8rem);
+    }
+
+    .about-page #about .about-split .h-md {
+        font-size: 3.4rem;
+    }
+
+    :is(.solutions-page, .insights-page, .contact-page) {
+        --section-title-size: clamp(2.8rem, 8vw, 5rem);
+    }
+
+    .policy-page .legal-hero h1 {
+        font-size: clamp(2.6rem, 7vw, 4.4rem);
+    }
+}
+
+@media (max-width: 760px) {
+    .menu-overlay nav a {
+        font-size: clamp(2.2rem, 12vw, 4rem);
+    }
+
+    html.home-page .gal-intro {
+        --hero-copy-size: 0.95rem;
+    }
+
+    html.home-page .gal-intro h1 {
+        font-size: clamp(4.6rem, 19vw, 7.4rem);
+    }
+
+    html.home-page .gal-intro h2 {
+        font-size: clamp(2.4rem, 12vw, 4.2rem);
+    }
+
+    html.home-page .stage-kicker {
+        font-size: 0.6rem;
+    }
+
+    html.home-page #about :is(.gal-word--md, .lede) {
+        font-size: clamp(2.2rem, 8vw, 3.5rem);
+    }
+
+    html.home-page #about .body-copy {
+        font-size: 0.95rem;
+    }
+
+    html.home-page [aria-labelledby="galCapabilitiesIndex"] .gal-card h3 {
+        font-size: 2.5rem;
+    }
+
+    html.home-page [aria-labelledby="galWorkIndex"] .gal-card h3 {
+        font-size: 1.5rem;
+    }
+
+    html.home-page #contact .gal-word--md {
+        font-size: 3.4rem;
+    }
+
+    .about-page #about .section-head h2,
+    .about-page .gal-intro {
+        --hero-title-size: clamp(3.2rem, 14vw, 5rem);
+    }
+}
+
+@media (max-width: 560px) {
+    .gal-intro {
+        --hero-title-size: clamp(2.95rem, 13.5vw, 4.15rem);
+    }
+
+    :is(.solutions-page, .insights-page, .contact-page) {
+        --section-title-size: clamp(2.25rem, 10.5vw, 3.25rem);
+        --service-heading-size: clamp(1.95rem, 9vw, 2.75rem);
+    }
+
+    .services-page {
+        --service-heading-size: clamp(1.95rem, 9vw, 2.75rem);
+    }
+
+
+    .work-page .gal-intro h1 {
+        font-size: clamp(4.1rem, 17vw, 6.2rem);
+    }
+
+    .work-page .gal-intro h2 {
+        font-size: clamp(2.55rem, 11vw, 4.1rem);
+    }
+
+    .work-page .work-card h3 {
+        font-size: clamp(2rem, 11vw, 3.1rem);
+    }
+
+    .work-page #work .section-head h2 {
+        font-size: clamp(3rem, 13vw, 4.8rem);
+    }
+
+    .work-page .section-intro h3 {
+        font-size: clamp(3rem, 14vw, 4.8rem);
+    }
+
+    .about-page #about .h-md {
+        font-size: clamp(2.8rem, 11vw, 4.5rem);
+    }
+
+    .insights-page #insights :is(.principle h4, .insight-notes .insight h3) {
+        font-size: clamp(2rem, 8.5vw, 3rem);
+    }
+
+    .policy-page .legal-hero h1 {
+        font-size: clamp(2.45rem, 11vw, 3.35rem);
+    }
+
+    .policy-page .legal-content h2 {
+        font-size: clamp(1.65rem, 7.5vw, 2.35rem);
+    }
+
+    .policy-page .legal-content h3 {
+        font-size: clamp(1.2rem, 5.5vw, 1.5rem);
+    }
+}
+
+@media (max-width: 520px) {
+    .services-page .stage-kicker > span:first-child,
+    .services-page #services :is(.label, .row .idx) {
+        font-size: 0.66rem;
+    }
+}
+
+.insights-page .insight-notes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.insights-page .insight-notes p,
+.about-page .person > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.about-page .team-tags {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about-page .team-tags li {
+    font-size: 0.76rem;
+    white-space: normal;
+}
+
+.solutions-page .principle h4 {
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.solutions-page #solutions .label:not(.eyebrow-row .label, .solution-contact .label),
+.insights-page #insights .label:not(.eyebrow-row .label, .insight-contact-label) {
+    font-size: clamp(0.96rem, 1.02vw, 1.08rem);
+    font-weight: 700;
+}
+
+.insights-page #insights .insight .k {
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.about-page #about .office p {
+    font-size: 0.9rem;
+}
+
+@media (max-width: 820px) {
+    .insights-page .insight-notes {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .work-page .gal-intro h1 .split {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .about-page #about .about-split .h-md {
+        font-size: clamp(2.8rem, 11vw, 4.5rem);
+    }
+}
