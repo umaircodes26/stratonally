@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="preload" href="assets/fonts/OverusedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261208-content">
+<link rel="stylesheet" href="styles.css?v=20261208-parity">
 </head>
 <body class="home-page gal-page">
 
@@ -86,7 +86,12 @@
 
     <h1 class="gal-word display" id="hero-title"><span class="split" data-split>Digital.</span></h1>
 
-    <p class="gal-note mono reveal">We engineer websites, applications and connected systems that move your business forward.</p>
+    <div class="hero-figure-row">
+      <p class="gal-note mono reveal">We engineer websites, applications and connected systems that move your business forward.</p>
+      <div class="sculpture-stage hero-sculpture" data-inline-sculpture aria-label="Interactive Straton Ally 3D sculpture">
+        <img src="assets/logo.png" alt="Straton Ally" width="4256" height="1366">
+      </div>
+    </div>
 
     <div class="gal-intro-bottom">
       <h2 class="gal-word display"><span class="split" data-split data-delay="140">With purpose.</span></h2>
@@ -164,15 +169,16 @@
       <h2 class="gal-word gal-word--md display" id="galCapabilitiesIndex"><span class="split" data-split>Six disciplines, one delivery team.</span></h2>
     </div>
 
-    <nav class="capability-links" aria-label="Browse core capabilities">
-      <a class="tag" href="#capability-1">Website Development</a>
-      <a class="tag" href="#capability-2">Web Applications</a>
-      <a class="tag" href="#capability-3">Mobile Applications</a>
-      <a class="tag" href="#capability-4">ERP Solutions</a>
-      <a class="tag" href="#capability-5">CRM Systems</a>
-      <a class="tag" href="#capability-6">HRM Platforms</a>
-    </nav>
-    <div class="gal-cards">
+    <div class="capability-links" role="tablist" aria-label="Straton Ally capabilities">
+      <button class="tag" type="button" role="tab" id="capability-tab-all" aria-controls="capability-cards" aria-selected="true" data-capability-tab>All capabilities</button>
+      <button class="tag" type="button" role="tab" id="capability-1-tab" aria-controls="capability-cards" aria-selected="false" tabindex="-1" data-capability-tab="capability-1">Website Development</button>
+      <button class="tag" type="button" role="tab" id="capability-2-tab" aria-controls="capability-cards" aria-selected="false" tabindex="-1" data-capability-tab="capability-2">Web Applications</button>
+      <button class="tag" type="button" role="tab" id="capability-3-tab" aria-controls="capability-cards" aria-selected="false" tabindex="-1" data-capability-tab="capability-3">Mobile Applications</button>
+      <button class="tag" type="button" role="tab" id="capability-4-tab" aria-controls="capability-cards" aria-selected="false" tabindex="-1" data-capability-tab="capability-4">ERP Solutions</button>
+      <button class="tag" type="button" role="tab" id="capability-5-tab" aria-controls="capability-cards" aria-selected="false" tabindex="-1" data-capability-tab="capability-5">CRM Systems</button>
+      <button class="tag" type="button" role="tab" id="capability-6-tab" aria-controls="capability-cards" aria-selected="false" tabindex="-1" data-capability-tab="capability-6">HRM Platforms</button>
+    </div>
+    <div class="gal-cards" id="capability-cards" role="tabpanel" aria-labelledby="capability-tab-all">
       <a class="gal-card reveal" id="capability-1" href="services.html">
         <div class="gal-card-bar"><span></span><span></span><span></span><em>01 / Website Development</em></div>
         <div class="gal-card-media"><video muted loop playsinline preload="none" poster="assets/videos/website.webp"><source src="assets/videos/website.mp4" type="video/mp4"></video></div>
@@ -577,7 +583,7 @@
 </footer>
 
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js"}}</script>
-<script src="script.js?v=20261208-content"></script>
+<script src="script.js?v=20261208-parity"></script>
 <script src="gallery.js?v=202612041610"></script>
 </body>
 </html>

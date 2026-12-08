@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="preload" href="assets/fonts/OverusedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261208-content">
+<link rel="stylesheet" href="styles.css?v=20261208-parity">
 </head>
 <body class="home-page gal-page contact-page">
 
@@ -79,7 +79,12 @@
   <section class="gal-stage gal-intro" id="top" aria-labelledby="hero-title">
     <p class="stage-kicker mono"><span>08 / Start a Project</span><span>We will shape the path</span></p>
     <h1 class="gal-word display" id="hero-title"><span class="split" data-split>Bring the messy brief.</span></h1>
-    <p class="gal-note mono reveal">Tell us what needs to work, what already exists and where the pressure is. We will come back with a clear first conversation, not a generic pitch.</p>
+    <div class="hero-figure-row">
+      <p class="gal-note mono reveal">Tell us what needs to work, what already exists and where the pressure is. We will come back with a clear first conversation, not a generic pitch.</p>
+      <div class="sculpture-stage hero-sculpture" data-inline-sculpture aria-label="Interactive Straton Ally 3D sculpture">
+        <img src="assets/logo.png" alt="Straton Ally" width="4256" height="1366">
+      </div>
+    </div>
     <div class="gal-intro-bottom">
       <h2 class="gal-word display"><span class="split" data-split data-delay="140">We will shape the path.</span></h2>
       <div class="gal-meta-row">
@@ -120,10 +125,6 @@
           <span class="k">Studio</span>
           <span>15301 Ventura Blvd, Sherman Oaks, CA 91403, USA</span>
         </div>
-        <div class="contact-detail">
-          <span class="k">Offices</span>
-          <h3 class="contact-office-heading">Karachi and Faisalabad. One delivery standard.</h3>
-        </div>
         <div class="social-row" aria-label="Straton Ally on social platforms">
           <a href="https://wa.me/12139930155" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></a>
           <a href="#inquiryForm" aria-label="Instagram"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></a>
@@ -136,19 +137,10 @@
           <a href="#inquiryForm" aria-label="Clutch"><svg class="ico" aria-hidden="true"><use href="#i-clutch"/></svg></a>
           <a href="#inquiryForm" aria-label="Google"><svg class="ico" aria-hidden="true"><use href="#i-google"/></svg></a>
         </div>
-        <div class="office-tabs" style="margin-top:8px;">
-          <div class="office">
-            <h4>Karachi</h4>
-            <p>Strategy, product direction, design systems and client coordination.</p>
-          </div>
-          <div class="office">
-            <h4>Faisalabad</h4>
-            <p>Engineering, integrations, release support and operational systems.</p>
-          </div>
-        </div>
       </aside>
 
-      <form class="gal-inquiry-form reveal" id="inquiryForm" novalidate>
+      <form class="gal-inquiry-form reveal" id="inquiryForm" data-form-full novalidate>
+        <button class="gal-btn-ghost inquiry-layout-toggle" type="button" data-form-layout aria-controls="inquiryForm">Use step-by-step form</button>
         <div class="gal-form-heading">
           <span data-form-count>01 / 03</span>
           <span data-form-title>Your details</span>
@@ -208,15 +200,15 @@
 
         <div class="gal-form-actions">
           <button class="gal-btn-ghost" type="button" data-form-back hidden>← Back</button>
-          <button class="gal-btn-primary" type="submit" data-form-next>Next step ↗</button>
-          <button class="gal-btn-ghost" type="submit" data-form-email hidden>Send Project Note ↗</button>
+          <button class="gal-btn-primary" type="submit" data-form-next>Save project brief ↗</button>
+          <button class="gal-btn-ghost" type="submit" data-form-email>Send Project Note ↗</button>
         </div>
         <p class="gal-form-note">The form opens your email client so you can review the message before sending. You can also save the brief on this device.</p>
         <p class="gal-form-status" role="status" aria-live="polite" data-form-status></p>
       </form>
     </div>
 
-    <div style="margin-top:clamp(48px,6vw,80px);">
+    <div id="next-steps" style="margin-top:clamp(48px,6vw,80px);">
       <p class="label">What happens next</p>
       <h3 class="h-sm display split" data-split style="margin-top:14px;">A clear conversation before a proposal.</h3>
     </div>
@@ -236,6 +228,20 @@
         <span class="n">03</span>
         <h4>Define the path</h4>
         <p>You get a practical next step: discovery, design sprint, build plan or support path.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section contact-offices" id="offices" aria-labelledby="contact-offices-title">
+    <p class="label">Offices</p>
+    <h2 class="h-sm display split contact-office-heading" id="contact-offices-title" data-split>Karachi and Faisalabad. One delivery standard.</h2>
+    <div class="office-tabs">
+      <div class="office">
+        <h4>Karachi</h4>
+        <p>Strategy, product direction, design systems and client coordination.</p>
+      </div>
+      <div class="office">
+        <h4>Faisalabad</h4>
+        <p>Engineering, integrations, release support and operational systems.</p>
       </div>
     </div>
   </section>
@@ -305,7 +311,7 @@
 </footer>
 
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js"}}</script>
-<script src="script.js?v=20261208-content"></script>
+<script src="script.js?v=20261208-parity"></script>
 <script src="gallery.js?v=202612041610"></script>
 </body>
 </html>

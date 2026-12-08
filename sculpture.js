@@ -21,9 +21,12 @@ document.body.append(dialog);
 const stage = dialog.querySelector(".sculpture-stage");
 const canvas = dialog.querySelector("canvas");
 const status = dialog.querySelector("[role='status']");
+const inline = document.querySelector("[data-inline-sculpture]");
+if (inline) inline.replaceChildren(stage);
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let initialize;
 let draw;
+let visible = true;
 
 async function prepareSculpture() {
   status.textContent = "Loading sculpture…";
@@ -71,8 +74,9 @@ async function prepareSculpture() {
   };
   draw = () => {
     cancelAnimationFrame(frame);
-    if (!dialog.open || canvas.hidden) return;
+    if ((!dialog.open && !visible) || canvas.hidden) return;
     const { width, height } = stage.getBoundingClientRect();
+    if (!width || !height) return;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.position.z = camera.aspect < 0.8 ? 5.2 : 4.5;
@@ -81,7 +85,10 @@ async function prepareSculpture() {
     if (!motion.matches && !document.hidden) frame = requestAnimationFrame(animate);
   };
   new ResizeObserver(draw).observe(stage);
-  dialog.addEventListener("close", () => cancelAnimationFrame(frame));
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    draw();
+  }).observe(stage);
   document.addEventListener("visibilitychange", draw);
   motion.addEventListener("change", draw);
   canvas.addEventListener("pointermove", (event) => {
@@ -114,8 +121,7 @@ async function prepareSculpture() {
   status.textContent = "";
 }
 
-export async function openSculpture() {
-  dialog.showModal();
+export async function startSculpture() {
   try {
     initialize ??= prepareSculpture();
     await initialize;
@@ -123,4 +129,15 @@ export async function openSculpture() {
   } catch {
     status.textContent = "The 3D view is unavailable on this device.";
   }
+}
+
+dialog.addEventListener("close", () => {
+  if (inline) inline.append(stage);
+  draw?.();
+});
+
+export async function openSculpture() {
+  dialog.append(stage);
+  dialog.showModal();
+  await startSculpture();
 }

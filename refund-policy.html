@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#060907">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="preload" href="assets/fonts/OverusedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261208-content">
+<link rel="stylesheet" href="styles.css?v=20261208-parity">
 </head>
 <body class="home-page gal-page policy-page">
 
@@ -41,9 +41,28 @@
     <a class="header-brand" href="index.html" aria-label="Straton Ally — home">
       <img src="assets/logo.png" alt="Straton Ally" width="118" height="30">
     </a>
-    <div class="header-side right"><a class="header-link" href="contact.html">Start a Project</a></div>
+    <div class="header-side right policy-header-actions">
+      <a class="header-link" href="contact.html">Start a Project</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuOverlay" id="menuBtn">
+        <span class="bars" aria-hidden="true"><span></span><span></span></span>
+        <span>Menu</span>
+      </button>
+    </div>
   </div>
 </header>
+
+<div class="menu-overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="menu-close" type="button" id="menuClose">Close ✕</button>
+  <nav>
+    <a href="index.html" style="--i:0">Home</a>
+    <a href="services.html" style="--i:1">Services</a>
+    <a href="solutions.html" style="--i:2">Solutions</a>
+    <a href="work.html" style="--i:3">Work</a>
+    <a href="about.html" style="--i:4">About</a>
+    <a href="insights.html" style="--i:5">Insights</a>
+    <a href="contact.html" style="--i:6">Start a Project</a>
+  </nav>
+</div>
 
 <main id="main">
   <section class="legal-hero" id="top">
@@ -175,7 +194,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=20261208-content"></script>
+<script src="script.js?v=20261208-parity"></script>
 <script src="gallery.js?v=202612041610"></script>
 </body>
 </html>

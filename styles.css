@@ -4073,7 +4073,8 @@ html.home-page #contact .gal-word--md {
 
 .solutions-page #solutions :is(.h-md, .h-sm),
 .insights-page #insights :is(.h-md, .h-sm),
-.contact-page #contact :is(.h-xl, .h-sm, .contact-office-heading) {
+.contact-page #contact :is(.h-xl, .h-sm),
+.contact-page .contact-office-heading {
     font-size: var(--section-title-size);
     font-weight: 400;
 }
@@ -4426,7 +4427,41 @@ html.home-page #contact .gal-word--md {
     }
 }
 
-/* Reference content in the gallery cards and office panels. */
+/* Reference content in the existing gallery components. */
+.hero-figure-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
+    align-items: center;
+    gap: clamp(12px, 3vw, 48px);
+    width: min(100%, 1120px);
+    margin-inline: auto;
+}
+
+.hero-figure-row .gal-note {
+    margin: 0;
+}
+
+.hero-sculpture {
+    min-width: 0;
+}
+
+.hero-figure-row .hero-sculpture {
+    height: clamp(170px, 24vw, 325px);
+}
+
+.hero-sculpture .sculpture-stage {
+    width: 100%;
+    height: 100%;
+}
+
+.hero-sculpture canvas {
+    touch-action: pan-y;
+}
+
+.policy-header-actions {
+    gap: clamp(10px, 2vw, 28px);
+}
+
 .capability-links {
     display: flex;
     justify-content: center;
@@ -4434,8 +4469,16 @@ html.home-page #contact .gal-word--md {
     gap: 8px;
 }
 
-.capability-links a:hover,
-.capability-links a:focus-visible,
+.capability-links [role="tab"] {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+    font-weight: 400;
+    text-align: center;
+    white-space: normal;
+    min-height: 44px;
+}
+
+.capability-links [role="tab"]:is(:hover, :focus-visible, [aria-selected="true"]),
 .office-tabs [aria-selected="true"] {
     border-color: var(--brand);
     background: var(--surface);
@@ -4443,6 +4486,23 @@ html.home-page #contact .gal-word--md {
 
 .gal-card[id^="capability-"] {
     scroll-margin-top: 100px;
+}
+
+#capability-cards .gal-card[hidden] {
+    display: none;
+}
+
+#capability-cards.is-filtered {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 620px;
+}
+
+#capability-cards.is-filtered .gal-card {
+    margin-top: 0;
+}
+
+html.home-page #work .gal-caption {
+    font-size: 0.95rem;
 }
 
 .concept-cards {
@@ -4581,6 +4641,16 @@ html.home-page #contact .gal-word--md {
     scroll-snap-align: start;
 }
 
+.team-rail {
+    cursor: grab;
+}
+
+.team-rail.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+}
+
 .team-rail .person img {
     flex-shrink: 0;
     filter: none;
@@ -4594,6 +4664,50 @@ html.home-page #contact .gal-word--md {
 
 .section-work-contact {
     margin-top: 20px;
+}
+
+.contact-page .gal-inquiry-form .inquiry-layout-toggle {
+    align-self: flex-start;
+    font-size: 0.75rem;
+}
+
+.gal-inquiry-form[data-form-full] .gal-form-heading {
+    display: none;
+}
+
+.gal-inquiry-form[data-form-full] fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gal-inquiry-form[data-form-full] :is([data-form-step="2"] label, label:has([name="company"])) {
+    grid-column: 1 / -1;
+}
+
+.contact-page .gal-inquiry-form [data-form-email] {
+    font-size: 0.75rem;
+}
+
+.contact-page .gal-inquiry-form .gal-form-note {
+    font-size: 0.9rem;
+}
+
+.gal-inquiry-form[data-form-full] textarea {
+    min-height: 11rem;
+}
+
+.contact-offices .contact-office-heading {
+    margin-top: 16px;
+}
+
+.contact-offices .office h4 {
+    font-size: clamp(2.4rem, 3.2vw, 4.2rem);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.contact-offices .office p {
+    font-size: 1rem;
 }
 
 .work-card .work-art {
@@ -4667,6 +4781,44 @@ html.home-page #contact .gal-word--md {
 
     .concept-cards .gal-card {
         scroll-snap-align: start;
+    }
+}
+
+@media (min-width: 900px) {
+    .contact-offices .office h4 {
+        font-size: clamp(2.55rem, 3vw, 3.9rem);
+    }
+}
+
+@media (max-width: 760px) {
+    .capability-links [role="tab"] {
+        font-size: 1.55rem;
+    }
+
+    .hero-figure-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-figure-row .hero-sculpture {
+        height: clamp(150px, 42vw, 235px);
+    }
+
+    .contact-offices .office-tabs {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-offices .office h4 {
+        font-size: clamp(3rem, 14vw, 4.5rem);
+    }
+}
+
+@media (max-width: 560px) {
+    .gal-inquiry-form[data-form-full] fieldset {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .policy-page .policy-header-actions .header-link {
+        letter-spacing: 0;
     }
 }
 

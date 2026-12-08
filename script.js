@@ -223,7 +223,7 @@
   }
 
   if (counters.length) {
-    if (!isHomePage || reduceMotion || !("IntersectionObserver" in window)) {
+    if (reduceMotion || !("IntersectionObserver" in window)) {
       counters.forEach((el) => {
         const decimals = parseInt(el.dataset.decimals || "0", 10);
         el.textContent = parseFloat(el.dataset.count).toFixed(decimals) + (el.dataset.suffix || "");
@@ -413,10 +413,49 @@
     });
   }
 
+  const capabilityCards = $("#capability-cards");
+  if (capabilityCards) {
+    const tabs = $$("[data-capability-tab]");
+    const cards = $$(".gal-card", capabilityCards);
+    const selectCapability = (active) => {
+      tabs.forEach((tab) => {
+        tab.setAttribute("aria-selected", String(tab === active));
+        tab.tabIndex = tab === active ? 0 : -1;
+      });
+      capabilityCards.setAttribute("aria-labelledby", active.id);
+      const selected = active.dataset.capabilityTab;
+      capabilityCards.classList.toggle("is-filtered", Boolean(selected));
+      cards.forEach((card) => {
+        card.hidden = Boolean(selected) && card.id !== selected;
+        if (card.hidden) $("video", card)?.pause();
+      });
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectCapability(tab));
+      tab.addEventListener("focus", () => selectCapability(tab));
+      tab.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") selectCapability(tab);
+      });
+      tab.addEventListener("keydown", (event) => {
+        const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+        let next = offset ? tabs[(index + offset + tabs.length) % tabs.length] : null;
+        if (event.key === "Home") next = tabs[0];
+        if (event.key === "End") next = tabs.at(-1);
+        if (!next) return;
+        event.preventDefault();
+        selectCapability(next);
+        next.focus();
+      });
+    });
+    const deepLink = tabs.find((tab) => "#" + tab.dataset.capabilityTab === location.hash);
+    if (deepLink) selectCapability(deepLink);
+  }
+
   const concepts = $("#concepts");
   if (concepts) {
     const cards = $$(".gal-card", concepts);
     const count = $("[data-browse-count='concept']");
+    const allCardsFit = matchMedia("(min-width: 901px)");
     let active = 0;
 
     const selectConcept = (index) => {
@@ -428,8 +467,18 @@
 
     const moveConcept = (offset) => {
       selectConcept(active + offset);
-      concepts.scrollLeft = cards[active].offsetLeft;
+      if (allCardsFit.matches) {
+        cards.forEach((card, index) => {
+          card.style.order = (index - active + cards.length) % cards.length;
+        });
+      } else {
+        concepts.scrollLeft = cards[active].offsetLeft;
+      }
     };
+    allCardsFit.addEventListener("change", () => {
+      cards.forEach((card) => { card.style.order = ""; });
+      if (!allCardsFit.matches) concepts.scrollLeft = cards[active].offsetLeft;
+    });
     $("[data-browse='concept-prev']").addEventListener("click", () => moveConcept(-1));
     $("[data-browse='concept-next']").addEventListener("click", () => moveConcept(1));
     concepts.addEventListener("scroll", () => {
@@ -484,13 +533,52 @@
     };
     $("[data-browse='profile-prev']", team).addEventListener("click", () => moveProfile(-1));
     $("[data-browse='profile-next']", team).addEventListener("click", () => moveProfile(1));
+    panels.forEach((panel) => {
+      let drag;
+      panel.addEventListener("pointerdown", (event) => {
+        if (event.pointerType !== "mouse" || event.button !== 0) return;
+        drag = { id: event.pointerId, x: event.clientX, left: panel.scrollLeft };
+        panel.setPointerCapture(event.pointerId);
+      });
+      panel.addEventListener("pointermove", (event) => {
+        if (!drag || event.pointerId !== drag.id || Math.abs(event.clientX - drag.x) < 5) return;
+        panel.classList.add("is-dragging");
+        panel.scrollLeft = drag.left + drag.x - event.clientX;
+      });
+      panel.addEventListener("lostpointercapture", () => {
+        drag = null;
+        if (!panel.classList.contains("is-dragging")) return;
+        const step = panel.firstElementChild.offsetWidth;
+        panel.classList.remove("is-dragging");
+        panel.scrollTo({ left: Math.round(panel.scrollLeft / step) * step, behavior: reduceMotion ? "instant" : "smooth" });
+      });
+      panel.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        moveProfile(event.key === "ArrowLeft" ? -1 : 1);
+      });
+    });
   }
 
   const sculptureButton = $("[data-sculpture-open]");
+  const inlineSculpture = $("[data-inline-sculpture]");
+  const loadSculpture = () => import("./sculpture.js?v=20261208-parity");
+  if (inlineSculpture) {
+    const showSculpture = () => {
+      loadSculpture().then(({ startSculpture }) => startSculpture()).catch(() => {
+        /* The inline brand image remains visible when the renderer is unavailable. */
+      });
+    };
+    if (loader && !loader.classList.contains("is-done")) {
+      window.addEventListener("sa:ready", showSculpture, { once: true });
+    } else {
+      showSculpture();
+    }
+  }
   sculptureButton?.addEventListener("click", async () => {
     sculptureButton.disabled = true;
     try {
-      const { openSculpture } = await import("./sculpture.js");
+      const { openSculpture } = await loadSculpture();
       await openSculpture();
     } catch (error) {
       console.error("Could not open the sculpture viewer.", error);
@@ -509,17 +597,30 @@
     const backBtn = $("[data-form-back]", inquiryForm);
     const nextBtn = $("[data-form-next]", inquiryForm);
     const emailBtn = $("[data-form-email]", inquiryForm);
+    const layoutBtn = $("[data-form-layout]", inquiryForm);
+    const companyInput = $("[name='company']", inquiryForm);
     const statusEl = $("[data-form-status]", inquiryForm);
     let current = 0;
+    let fullForm = inquiryForm.hasAttribute("data-form-full");
 
     const renderStep = () => {
-      steps.forEach((fs, idx) => fs.classList.toggle("is-active", idx === current));
+      inquiryForm.toggleAttribute("data-form-full", fullForm);
+      steps.forEach((fs, idx) => fs.classList.toggle("is-active", fullForm || idx === current));
       if (countEl) countEl.textContent = `${String(current + 1).padStart(2, "0")} / ${String(steps.length).padStart(2, "0")}`;
       if (titleEl) titleEl.textContent = steps[current]?.dataset.stepTitle || "";
-      if (backBtn) backBtn.hidden = current === 0;
-      if (nextBtn) nextBtn.textContent = current === steps.length - 1 ? "Save project brief ↗" : "Next step ↗";
-      if (emailBtn) emailBtn.hidden = current !== steps.length - 1;
+      const readyToSubmit = fullForm || current === steps.length - 1;
+      if (backBtn) backBtn.hidden = fullForm || current === 0;
+      if (nextBtn) nextBtn.textContent = readyToSubmit ? "Save project brief ↗" : "Next step ↗";
+      if (emailBtn) emailBtn.hidden = !readyToSubmit;
+      if (layoutBtn) layoutBtn.textContent = fullForm ? "Use step-by-step form" : "Show all fields";
+      if (layoutBtn && companyInput) companyInput.required = !fullForm;
     };
+
+    layoutBtn?.addEventListener("click", () => {
+      fullForm = !fullForm;
+      if (statusEl) statusEl.textContent = "";
+      renderStep();
+    });
 
     backBtn?.addEventListener("click", () => {
       if (current > 0) {
@@ -531,7 +632,7 @@
 
     inquiryForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const activeSet = steps[current];
+      const activeSet = fullForm ? inquiryForm : steps[current];
       const fields = $$("input, select, textarea", activeSet || inquiryForm);
       for (const field of fields) {
         if (!field.checkValidity() || (field.required && !field.value.trim())) {
@@ -545,7 +646,7 @@
           return;
         }
       }
-      if (current < steps.length - 1) {
+      if (!fullForm && current < steps.length - 1) {
         current += 1;
         if (statusEl) statusEl.textContent = "";
         renderStep();
