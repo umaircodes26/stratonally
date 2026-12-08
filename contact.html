@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="preload" href="assets/fonts/OverusedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261208">
+<link rel="stylesheet" href="styles.css?v=20261208-content">
 </head>
 <body class="home-page gal-page contact-page">
 
@@ -84,6 +84,7 @@
       <h2 class="gal-word display"><span class="split" data-split data-delay="140">We will shape the path.</span></h2>
       <div class="gal-meta-row">
         <a class="arrow-link" href="#contact"><span>Scroll to start</span><span class="arw" aria-hidden="true">↓</span></a>
+        <button class="gal-share mono" type="button" data-sculpture-open aria-haspopup="dialog">Explore the 3D sculpture</button>
         <button class="gal-share mono" type="button" id="galShare">Share</button>
         <span class="mono">Straton Ally</span>
       </div>
@@ -98,7 +99,7 @@
 
     <div class="contact-head">
       <h2 class="h-xl display split" data-split>One focused note is enough to start.</h2>
-      <p class="lede reveal" style="margin-top:24px;max-width:56ch;">Start with the problem worth solving. Outline your project in three short steps and save a brief for your first conversation.</p>
+      <p class="lede reveal" style="margin-top:24px;max-width:56ch;">Use the form for a new build, redesign, internal system, automation, commerce platform or support handoff. If the scope is not clear yet, say that too.</p>
     </div>
 
     <div class="contact-grid">
@@ -158,7 +159,7 @@
           <label>Name
             <input name="name" autocomplete="name" placeholder="Your full name" required>
           </label>
-          <label>Work Email
+          <label>Email
             <input name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
           </label>
           <label>Company
@@ -171,6 +172,12 @@
           <label>Project type
             <select name="project" required>
               <option value="">Choose one</option>
+              <option>Website or brand platform</option>
+              <option>Product design</option>
+              <option>Web or mobile app</option>
+              <option>CRM, ERP or internal system</option>
+              <option>Automation, data or DevOps</option>
+              <option>Not sure yet</option>
               <option>Website</option>
               <option>Web Application</option>
               <option>Mobile Application</option>
@@ -178,13 +185,7 @@
               <option>CRM</option>
               <option>HRM</option>
               <option>E-commerce</option>
-              <option>Product Design</option>
               <option>Other</option>
-              <option>Website or brand platform</option>
-              <option>Web or mobile app</option>
-              <option>CRM, ERP or internal system</option>
-              <option>Automation, data or DevOps</option>
-              <option>Not sure yet</option>
             </select>
           </label>
           <label>Budget range
@@ -208,8 +209,9 @@
         <div class="gal-form-actions">
           <button class="gal-btn-ghost" type="button" data-form-back hidden>← Back</button>
           <button class="gal-btn-primary" type="submit" data-form-next>Next step ↗</button>
+          <button class="gal-btn-ghost" type="submit" data-form-email hidden>Send Project Note ↗</button>
         </div>
-        <p class="gal-form-note">Your brief stays on this device. Nothing is sent automatically.</p>
+        <p class="gal-form-note">The form opens your email client so you can review the message before sending. You can also save the brief on this device.</p>
         <p class="gal-form-status" role="status" aria-live="polite" data-form-status></p>
       </form>
     </div>
@@ -242,7 +244,7 @@
 <footer class="site-footer">
   <div class="footer-top">
     <div class="footer-brand">
-      <img src="assets/logo.png" alt="Straton Ally" width="150" height="38" loading="lazy" decoding="async">
+      <a href="index.html#top" aria-label="Straton Ally home"><img src="assets/logo.png" alt="Straton Ally" width="150" height="38" loading="lazy" decoding="async"></a>
       <p>Strategy. Design. Engineering. Technology partner for websites, applications and connected systems.</p>
     </div>
 
@@ -302,7 +304,8 @@
   </div>
 </footer>
 
-<script src="script.js?v=202612041610"></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js"}}</script>
+<script src="script.js?v=20261208-content"></script>
 <script src="gallery.js?v=202612041610"></script>
 </body>
 </html>

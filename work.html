@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="preload" href="assets/fonts/OverusedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261208">
+<link rel="stylesheet" href="styles.css?v=20261208-content">
 </head>
 <body class="home-page gal-page work-page">
 
@@ -84,6 +84,7 @@
       <h2 class="gal-word display"><span class="split" data-split data-delay="140">With working logic.</span></h2>
       <div class="gal-meta-row">
         <a class="arrow-link" href="#work"><span>Scroll to explore</span><span class="arw" aria-hidden="true">↓</span></a>
+        <button class="gal-share mono" type="button" data-sculpture-open aria-haspopup="dialog">Explore the 3D sculpture</button>
         <button class="gal-share mono" type="button" id="galShare">Share</button>
         <span class="mono">Straton Ally</span>
       </div>
@@ -125,7 +126,7 @@
     <div class="work-rail-wrap">
       <div class="work-rail" id="workRail">
         <article class="work-card reveal">
-          <div class="media"><video muted loop playsinline preload="none" poster="assets/office.jpg"><source src="assets/videos/erp.mp4" type="video/mp4"></video></div>
+          <div class="media work-art work-art--operations" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
           <div class="inner">
             <div class="meta"><span>01 / Operations</span><span>Concept study</span></div>
             <h3>Operations Command Layer</h3>
@@ -138,7 +139,7 @@
         </article>
 
         <article class="work-card reveal">
-          <div class="media"><video muted loop playsinline preload="none" poster="assets/office.jpg"><source src="assets/videos/webapp.mp4" type="video/mp4"></video></div>
+          <div class="media work-art work-art--commerce" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
           <div class="inner">
             <div class="meta"><span>02 / Commerce</span><span>Concept study</span></div>
             <h3>Connected Commerce Suite</h3>
@@ -151,7 +152,7 @@
         </article>
 
         <article class="work-card reveal">
-          <div class="media"><video muted loop playsinline preload="none" poster="assets/office.jpg"><source src="assets/videos/mobile.mp4" type="video/mp4"></video></div>
+          <div class="media work-art work-art--mobile" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
           <div class="inner">
             <div class="meta"><span>03 / Mobile Product</span><span>Concept study</span></div>
             <h3>Mobile Field Product</h3>
@@ -164,7 +165,7 @@
         </article>
 
         <article class="work-card reveal">
-          <div class="media"><video muted loop playsinline preload="none" poster="assets/office.jpg"><source src="assets/videos/crm.mp4" type="video/mp4"></video></div>
+          <div class="media work-art work-art--revenue" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
           <div class="inner">
             <div class="meta"><span>04 / Revenue</span><span>Concept study</span></div>
             <h3>CRM Revenue System</h3>
@@ -177,7 +178,7 @@
         </article>
 
         <article class="work-card reveal">
-          <div class="media"><video muted loop playsinline preload="none" poster="assets/office.jpg"><source src="assets/videos/website.mp4" type="video/mp4"></video></div>
+          <div class="media work-art work-art--brand" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
           <div class="inner">
             <div class="meta"><span>05 / Launch</span><span>Concept study</span></div>
             <h3>Brand Launch System</h3>
@@ -190,7 +191,7 @@
         </article>
 
         <article class="work-card reveal">
-          <div class="media"><video muted loop playsinline preload="none" poster="assets/office.jpg"><source src="assets/videos/hrm.mp4" type="video/mp4"></video></div>
+          <div class="media work-art work-art--cloud" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
           <div class="inner">
             <div class="meta"><span>06 / Cloud</span><span>Concept study</span></div>
             <h3>Delivery Backbone</h3>
@@ -207,7 +208,6 @@
         <button type="button" id="workPrev" aria-label="Previous project">←</button>
         <button type="button" id="workNext" aria-label="Next project">→</button>
         <span class="work-count"><span id="workIndex">01</span> / 06</span>
-        <a class="arrow-link" href="contact.html" style="margin-left:auto;"><span>Shape a similar build</span><span class="arw" aria-hidden="true">↗</span></a>
       </div>
     </div>
 
@@ -216,6 +216,8 @@
       <h3 class="h-sm display split" data-split style="margin:14px 0 16px;">Every build starts with the business problem.</h3>
       <p class="body-copy">We define the workflow, design the surface and engineer the system around what needs to move faster, clearer or with less friction.</p>
     </div>
+
+    <a class="arrow-link section-work-contact" href="contact.html"><span>Shape a similar build</span><span class="arw" aria-hidden="true">↗</span></a>
 
     <div class="enquiry-block reveal">
       <div class="enquiry-head">
@@ -239,12 +241,22 @@
       <a class="arrow-link" href="contact.html"><span>Share the brief</span><span class="arw" aria-hidden="true">↗</span></a>
     </div>
   </section>
+  <div class="marquee gal-marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Straton Ally</span><span class="marquee-item is-accent">Project explorations</span>
+      <span class="marquee-item">Straton Ally</span><span class="marquee-item is-accent">Project explorations</span>
+      <span class="marquee-item">Straton Ally</span><span class="marquee-item is-accent">Project explorations</span>
+      <span class="marquee-item">Straton Ally</span><span class="marquee-item is-accent">Project explorations</span>
+      <span class="marquee-item">Straton Ally</span><span class="marquee-item is-accent">Project explorations</span>
+      <span class="marquee-item">Straton Ally</span><span class="marquee-item is-accent">Project explorations</span>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">
   <div class="footer-top">
     <div class="footer-brand">
-      <img src="assets/logo.png" alt="Straton Ally" width="150" height="38" loading="lazy" decoding="async">
+      <a href="index.html#top" aria-label="Straton Ally home"><img src="assets/logo.png" alt="Straton Ally" width="150" height="38" loading="lazy" decoding="async"></a>
       <p>Strategy. Design. Engineering. Technology partner for websites, applications and connected systems.</p>
     </div>
 
@@ -304,7 +316,8 @@
   </div>
 </footer>
 
-<script src="script.js?v=202612041610"></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js"}}</script>
+<script src="script.js?v=20261208-content"></script>
 <script src="gallery.js?v=202612041610"></script>
 </body>
 </html>

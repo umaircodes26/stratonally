@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="preload" href="assets/fonts/OverusedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261208">
+<link rel="stylesheet" href="styles.css?v=20261208-content">
 </head>
 <body class="home-page gal-page insights-page">
 
@@ -84,6 +84,7 @@
       <h2 class="gal-word display"><span class="split" data-split data-delay="140">For the right reasons.</span></h2>
       <div class="gal-meta-row">
         <a class="arrow-link" href="#insights"><span>Scroll to explore</span><span class="arw" aria-hidden="true">↓</span></a>
+        <button class="gal-share mono" type="button" data-sculpture-open aria-haspopup="dialog">Explore the 3D sculpture</button>
         <button class="gal-share mono" type="button" id="galShare">Share</button>
         <span class="mono">Straton Ally</span>
       </div>
@@ -292,7 +293,7 @@
 <footer class="site-footer">
   <div class="footer-top">
     <div class="footer-brand">
-      <img src="assets/logo.png" alt="Straton Ally" width="150" height="38" loading="lazy" decoding="async">
+      <a href="index.html#top" aria-label="Straton Ally home"><img src="assets/logo.png" alt="Straton Ally" width="150" height="38" loading="lazy" decoding="async"></a>
       <p>Strategy. Design. Engineering. Technology partner for websites, applications and connected systems.</p>
     </div>
 
@@ -352,7 +353,8 @@
   </div>
 </footer>
 
-<script src="script.js?v=202612041610"></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js"}}</script>
+<script src="script.js?v=20261208-content"></script>
 <script src="gallery.js?v=202612041610"></script>
 </body>
 </html>

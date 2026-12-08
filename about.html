@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="preload" href="assets/fonts/OverusedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261208">
+<link rel="stylesheet" href="styles.css?v=20261208-content">
 </head>
 <body class="home-page gal-page about-page">
 
@@ -84,6 +84,7 @@
       <h2 class="gal-word display"><span class="split" data-split data-delay="140">One standard.</span></h2>
       <div class="gal-meta-row">
         <a class="arrow-link" href="#process"><span>Scroll to explore</span><span class="arw" aria-hidden="true">↓</span></a>
+        <button class="gal-share mono" type="button" data-sculpture-open aria-haspopup="dialog">Explore the 3D sculpture</button>
         <button class="gal-share mono" type="button" id="galShare">Share</button>
         <span class="mono">Precision in the details</span>
       </div>
@@ -128,8 +129,8 @@
     </div>
 
     <div class="about-split">
-      <div class="about-media reveal">
-        <img src="assets/office.jpg" alt="Straton Ally office" width="1200" height="900" loading="lazy" decoding="async">
+      <div class="about-media origin-mark reveal">
+        <img src="assets/logo.png" alt="Straton Ally" width="4256" height="1366" loading="lazy" decoding="async">
         <span class="cap">Karachi · Faisalabad</span>
       </div>
       <div>
@@ -158,47 +159,127 @@
       </div>
     </div>
 
-    <div class="about-split" style="margin-top:clamp(48px,6vw,84px);">
+    <div class="about-split" id="team" style="margin-top:clamp(48px,6vw,84px);">
       <div>
         <p class="label">Meet our team</p>
         <h3 class="h-md display split" data-split style="margin:16px 0 20px;">Two offices. One standard.</h3>
         <p class="body-copy reveal">Karachi leads discovery, product direction and client strategy; Faisalabad strengthens interface engineering, backend systems and release operations. Both offices work from one shared delivery rhythm, so every project moves through the same thinking: clarify the problem, shape the workflow, build the system, test the handoff and keep improving after launch.</p>
         <p class="body-copy reveal" style="margin-top:14px;">Our team is intentionally cross-functional. Designers sit close to engineers, engineers understand business context, and delivery support keeps communication clean from the first workshop to the final release.</p>
-        <div class="office-tabs reveal">
-          <div class="office">
-            <h4>Karachi</h4>
-            <p>Hover to preview. Click to keep this office open.</p>
-          </div>
-          <div class="office">
-            <h4>Faisalabad</h4>
-            <p>Hover to preview. Click to keep this office open.</p>
-          </div>
+        <div class="office-tabs reveal" role="tablist" aria-label="Office teams">
+          <button class="office" type="button" role="tab" id="office-karachi" aria-controls="team-karachi" aria-selected="true">
+            <span class="office-name">Karachi</span>
+            <span class="office-preview">Hover to preview. Click to keep this office open.</span>
+          </button>
+          <button class="office" type="button" role="tab" id="office-faisalabad" aria-controls="team-faisalabad" aria-selected="false" tabindex="-1">
+            <span class="office-name">Faisalabad</span>
+            <span class="office-preview">Hover to preview. Click to keep this office open.</span>
+          </button>
         </div>
       </div>
-      <div class="team-grid reveal" style="margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr));">
-        <div class="person"><span class="person-avatar" aria-hidden="true">A</span><div><span class="role">Director</span><span class="name">Ammar Ali</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Leadership</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">A</span><div><span class="role">Director</span><span class="name">Ahmed Kamal</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Leadership</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">E</span><div><span class="role">Lead Generation Executive</span><span class="name">Ebad Ali</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Team Lead</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">A</span><div><span class="role">Associate Project Manager</span><span class="name">Ali Abbas</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Delivery</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">S</span><div><span class="role">Sr. Sales Executive</span><span class="name">Syed Sarib Hassan</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Senior Sales</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">M</span><div><span class="role">Sr. Sales Executive</span><span class="name">Muhammad Hashim</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Senior Sales</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">A</span><div><span class="role">Sr. Sales Executive</span><span class="name">Ayaz Mehmood</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Senior Sales</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">S</span><div><span class="role">Front Sales Executive</span><span class="name">Sareema Saeed</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Sales</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">M</span><div><span class="role">Lead Gen Associate</span><span class="name">Manzar Ali Sahito</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Pipeline</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">A</span><div><span class="role">Lead Gen Associate</span><span class="name">Ahtisham Ali</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Growth</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">A</span><div><span class="role">Jr. Sales Associate</span><span class="name">Arham Ali</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Sales</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">M</span><div><span class="role">Graphic Designer</span><span class="name">Maher Ali Zaib</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Design</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">Z</span><div><span class="role">Jr. CMS Developer</span><span class="name">Zeeshan Zahid</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Development</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">M</span><div><span class="role">Production Head</span><span class="name">Muhammad Qamar</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Leadership</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">M</span><div><span class="role">Sr. Full Stack Developer</span><span class="name">Muhammad Zaryab</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Engineering</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">M</span><div><span class="role">Sr. Software Dev</span><span class="name">Muhammad Usman</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Systems</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">H</span><div><span class="role">Sr. CMS Developer</span><span class="name">Hooria Azam</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Development</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">M</span><div><span class="role">Sr. CMS Developer</span><span class="name">Muzammil Khalil</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Development</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">W</span><div><span class="role">Jr. CMS Developer</span><span class="name">Wajeeha Masood</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Development</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">N</span><div><span class="role">Jr. CMS Developer</span><span class="name">Nimra Nadeem</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Support</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">Y</span><div><span class="role">Admin FSD</span><span class="name">Yasir Iqbal</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Operations</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">M</span><div><span class="role">CMS Developer (Internee)</span><span class="name">Muhammad Umair</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Internship</li></ul></div></div>
-        <div class="person"><span class="person-avatar" aria-hidden="true">B</span><div><span class="role">Internee Full Stack Dev.</span><span class="name">Bilal Zaib</span><ul class="gal-tag-list team-tags"><li>On-site</li><li>Internship</li></ul></div></div>
+      <div class="team-browser reveal">
+        <div class="about-media team-photo">
+          <img src="assets/office.jpg" alt="Straton Ally. Structured collaboration, innovation." width="8000" height="4500" loading="lazy" decoding="async">
+        </div>
+        <div class="team-grid team-rail" id="team-karachi" role="tabpanel" aria-labelledby="office-karachi" tabindex="0">
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Director</span><h4 class="name">Ammar Ali</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Leadership</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Director</span><h4 class="name">Ahmed Kamal</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Leadership</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Lead Generation Executive</span><h4 class="name">Ebad Ali</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Team Lead</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Associate Project Manager</span><h4 class="name">Ali Abbas</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Delivery</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Sr. Sales Executive</span><h4 class="name">Syed Sarib Hassan</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Senior Sales</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Sr. Sales Executive</span><h4 class="name">Muhammad Hashim</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Senior Sales</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Sr. Sales Executive</span><h4 class="name">Ayaz Mehmood</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Senior Sales</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Front Sales Executive</span><h4 class="name">Sareema Saeed</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Sales</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Lead Gen Associate</span><h4 class="name">Manzar Ali Sahito</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Pipeline</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Lead Gen Associate</span><h4 class="name">Ahtisham Ali</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Growth</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Jr. Sales Associate</span><h4 class="name">Arham Ali</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Sales</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Graphic Designer</span><h4 class="name">Maher Ali Zaib</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Design</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Jr. CMS Developer</span><h4 class="name">Zeeshan Zahid</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Development</li></ul></div>
+          </article>
+        </div>
+        <div class="team-grid team-rail" id="team-faisalabad" role="tabpanel" aria-labelledby="office-faisalabad" tabindex="0" hidden>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Production Head</span><h4 class="name">Muhammad Qamar</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Leadership</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Sr. Full Stack Developer</span><h4 class="name">Muhammad Zaryab</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Engineering</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Sr. Software Dev</span><h4 class="name">Muhammad Usman</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Systems</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Sr. CMS Developer</span><h4 class="name">Hooria Azam</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Development</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Sr. CMS Developer</span><h4 class="name">Muzammil Khalil</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Development</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Jr. CMS Developer</span><h4 class="name">Wajeeha Masood</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Development</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Jr. CMS Developer</span><h4 class="name">Nimra Nadeem</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Support</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Admin FSD</span><h4 class="name">Yasir Iqbal</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Operations</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">CMS Developer (Internee)</span><h4 class="name">Muhammad Umair</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Internship</li></ul></div>
+          </article>
+          <article class="person">
+            <img src="assets/logo.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><span class="role">Internee Full Stack Dev.</span><h4 class="name">Bilal Zaib</h4><ul class="gal-tag-list team-tags"><li>On-site</li><li>Internship</li></ul></div>
+          </article>
+        </div>
+        <div class="work-nav content-controls" role="group" aria-label="Browse team profiles">
+          <button type="button" data-browse="profile-prev" aria-label="Previous profile">←</button>
+          <button type="button" data-browse="profile-next" aria-label="Next profile">→</button>
+        </div>
       </div>
     </div>
 
@@ -240,7 +321,7 @@
 <footer class="site-footer">
   <div class="footer-top">
     <div class="footer-brand">
-      <img src="assets/logo.png" alt="Straton Ally" width="150" height="38" loading="lazy" decoding="async">
+      <a href="index.html#top" aria-label="Straton Ally home"><img src="assets/logo.png" alt="Straton Ally" width="150" height="38" loading="lazy" decoding="async"></a>
       <p>Strategy. Design. Engineering. Technology partner for websites, applications and connected systems.</p>
     </div>
 
@@ -300,7 +381,8 @@
   </div>
 </footer>
 
-<script src="script.js?v=202612041610"></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js"}}</script>
+<script src="script.js?v=20261208-content"></script>
 <script src="gallery.js?v=202612041610"></script>
 </body>
 </html>

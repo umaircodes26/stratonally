@@ -4425,3 +4425,455 @@ html.home-page #contact .gal-word--md {
         font-size: clamp(2.8rem, 11vw, 4.5rem);
     }
 }
+
+/* Reference content in the gallery cards and office panels. */
+.capability-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.capability-links a:hover,
+.capability-links a:focus-visible,
+.office-tabs [aria-selected="true"] {
+    border-color: var(--brand);
+    background: var(--surface);
+}
+
+.gal-card[id^="capability-"] {
+    scroll-margin-top: 100px;
+}
+
+.concept-cards {
+    position: relative;
+}
+
+.concept-cards [aria-current="true"] {
+    border-color: var(--br-strong);
+}
+
+.concept-media--banking {
+    background: radial-gradient(ellipse at 72% 30%, var(--brand-glow), var(--base) 72%);
+}
+
+.concept-media--operations {
+    background: linear-gradient(145deg, var(--surface-hover), var(--base));
+}
+
+.concept-media--commerce {
+    background: radial-gradient(ellipse at top right, var(--brand-soft), var(--base) 75%);
+}
+
+.concept-lettering {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 16px;
+    background: linear-gradient(transparent, rgba(6, 9, 7, 0.85));
+    color: var(--fg);
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 3vw, 2.75rem);
+    line-height: 1;
+    pointer-events: none;
+}
+
+.concept-orbit,
+.concept-tiles,
+.concept-arrow {
+    position: absolute;
+    top: 12%;
+    right: 8%;
+    pointer-events: none;
+    transition: scale 0.5s var(--ease-out);
+}
+
+.gal-card:hover :is(.concept-orbit, .concept-tiles, .concept-arrow) {
+    scale: 1.08;
+}
+
+.concept-orbit {
+    width: 45%;
+    aspect-ratio: 1.65;
+    border: 1px solid var(--br-strong);
+    border-radius: 50%;
+    transform: rotate(-32deg);
+}
+
+.concept-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 34%;
+    gap: 4px;
+}
+
+.concept-tiles i {
+    aspect-ratio: 1.45;
+    border: 1px solid var(--br-strong);
+    background: var(--brand-soft);
+}
+
+.concept-arrow {
+    font-family: var(--font-mono);
+    font-size: clamp(1.5rem, 4vw, 4rem);
+    color: var(--brand);
+}
+
+.content-controls {
+    margin-top: 0;
+}
+
+.concept-instruction {
+    text-align: center;
+}
+
+.office-tabs button.office {
+    text-align: left;
+}
+
+.office-name,
+.office-preview {
+    display: block;
+}
+
+.office-name {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.office-preview {
+    color: var(--fg-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.team-browser {
+    min-width: 0;
+}
+
+.team-photo {
+    margin-bottom: 16px;
+}
+
+.origin-mark img,
+.team-photo img {
+    height: auto;
+    object-fit: contain;
+}
+
+.team-grid.team-rail {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    margin: 0 0 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.team-rail[hidden],
+.gal-form-actions [hidden],
+.sculpture-stage [hidden] {
+    display: none;
+}
+
+.team-rail .person {
+    scroll-snap-align: start;
+}
+
+.team-rail .person img {
+    flex-shrink: 0;
+    filter: none;
+    opacity: 1;
+    background: #d9e8dd;
+}
+
+.team-rail .name {
+    margin: 0;
+}
+
+.section-work-contact {
+    margin-top: 20px;
+}
+
+.work-card .work-art {
+    background: radial-gradient(ellipse at 25% 15%, var(--surface-hover), var(--base));
+}
+
+.work-art > span {
+    position: absolute;
+    transition: scale 0.5s var(--ease-out);
+}
+
+.work-card:hover .work-art > span {
+    scale: 1.06;
+}
+
+.sculpture-dialog {
+    width: min(640px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: clamp(14px, 3vw, 24px);
+    border: 1px solid var(--br-strong);
+    border-radius: 9px;
+    background: var(--base);
+    color: var(--fg);
+}
+
+.sculpture-dialog::backdrop {
+    background: rgba(6, 9, 7, 0.8);
+}
+
+.sculpture-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.sculpture-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: min(55dvh, 440px);
+}
+
+.sculpture-stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.sculpture-stage img {
+    max-width: 42%;
+    max-height: 50%;
+    object-fit: contain;
+}
+
+.sculpture-stage [role="status"] {
+    position: absolute;
+    inset: auto 0 0;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .concept-cards {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+    }
+
+    .concept-cards .gal-card {
+        scroll-snap-align: start;
+    }
+}
+
+/* Project concept artwork, using the site palette. */
+
+.work-art--operations span:nth-child(1) {
+    inset: 18% 12% auto;
+    height: 12%;
+    border-radius: 999px;
+    background: color-mix(in oklch,var(--fg) 16%,transparent);
+}
+
+.work-art--operations span:nth-child(2) {
+    inset: 36% 12% auto;
+    height: 8%;
+    border-radius: 999px;
+    background: var(--brand);
+}
+
+.work-art--operations span:nth-child(3) {
+    left: 12%;
+    top: 52%;
+    width: 30%;
+    height: 22%;
+    background: color-mix(in oklch,var(--fg) 12%,transparent);
+}
+
+.work-art--operations span:nth-child(4) {
+    right: 12%;
+    top: 52%;
+    width: 38%;
+    height: 22%;
+    background: var(--fg-secondary);
+}
+
+.work-art--commerce span:nth-child(1) {
+    width: 70%;
+    height: 70%;
+    right: -18%;
+    top: 6%;
+    border: clamp(2rem,5vw,5rem) solid var(--surface-hover);
+    border-radius: 50%;
+}
+
+.work-art--commerce span:nth-child(2) {
+    left: 15%;
+    bottom: 22%;
+    width: 52%;
+    height: 10%;
+    background: var(--fg);
+}
+
+.work-art--commerce span:nth-child(3) {
+    left: 15%;
+    bottom: 36%;
+    width: 34%;
+    height: 10%;
+    background: var(--base);
+}
+
+.work-art--commerce span:nth-child(4) {
+    right: 14%;
+    bottom: 18%;
+    width: 18%;
+    aspect-ratio: 1;
+    background: var(--base);
+    transform: rotate(45deg);
+}
+
+.work-art--mobile span:nth-child(1) {
+    left: 28%;
+    top: 10%;
+    width: 44%;
+    height: 76%;
+    border-radius: 2rem;
+    border: 1px solid color-mix(in oklch,var(--fg) 26%,transparent);
+    background: color-mix(in oklch,var(--base) 88%,black);
+}
+
+.work-art--mobile span:nth-child(2) {
+    left: 36%;
+    top: 27%;
+    width: 28%;
+    height: 18%;
+    border-radius: 1rem;
+    background: var(--brand);
+}
+
+.work-art--mobile span:nth-child(3) {
+    left: 37%;
+    bottom: 25%;
+    width: 26%;
+    height: 4%;
+    border-radius: 999px;
+    background: var(--fg-secondary);
+}
+
+.work-art--mobile span:nth-child(4) {
+    right: 8%;
+    top: 20%;
+    width: 20%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid color-mix(in oklch,var(--fg) 30%,transparent);
+}
+
+.work-art--revenue span {
+    border-radius: 999px;
+}
+
+.work-art--revenue span:nth-child(1) {
+    left: 12%;
+    top: 18%;
+    width: 74%;
+    height: 12%;
+    background: color-mix(in oklch,var(--fg) 14%,transparent);
+}
+
+.work-art--revenue span:nth-child(2) {
+    left: 12%;
+    top: 38%;
+    width: 50%;
+    height: 12%;
+    background: var(--brand);
+}
+
+.work-art--revenue span:nth-child(3) {
+    right: 12%;
+    top: 58%;
+    width: 42%;
+    height: 12%;
+    background: var(--fg-secondary);
+}
+
+.work-art--revenue span:nth-child(4) {
+    left: 16%;
+    bottom: 16%;
+    width: 24%;
+    aspect-ratio: 1;
+    border: 1px solid color-mix(in oklch,var(--fg) 28%,transparent);
+}
+
+.work-art--brand span:nth-child(1) {
+    inset: 12% auto auto 10%;
+    width: 42%;
+    height: 18%;
+    background: var(--fg);
+    transform: rotate(-8deg);
+}
+
+.work-art--brand span:nth-child(2) {
+    inset: 27% 10% auto auto;
+    width: 48%;
+    height: 20%;
+    background: var(--base);
+    transform: rotate(9deg);
+}
+
+.work-art--brand span:nth-child(3) {
+    left: 18%;
+    top: 52%;
+    width: 64%;
+    height: 9%;
+    background: color-mix(in oklch,var(--fg) 72%,transparent);
+}
+
+.work-art--brand span:nth-child(4) {
+    left: 31%;
+    top: 65%;
+    width: 38%;
+    height: 9%;
+    background: var(--brand);
+}
+
+.work-art--cloud span {
+    transform: rotateX(58deg) rotateZ(-26deg);
+    transform-origin: center;
+}
+
+.work-art--cloud span:nth-child(1) {
+    width: 68%;
+    height: 15%;
+    left: 14%;
+    top: 25%;
+    background: var(--brand);
+}
+
+.work-art--cloud span:nth-child(2) {
+    width: 58%;
+    height: 15%;
+    left: 22%;
+    top: 43%;
+    background: color-mix(in oklch,var(--fg) 74%,transparent);
+}
+
+.work-art--cloud span:nth-child(3) {
+    width: 44%;
+    height: 15%;
+    left: 33%;
+    top: 59%;
+    background: var(--fg-secondary);
+}
+
+.work-art--cloud span:nth-child(4) {
+    width: 12%;
+    height: 62%;
+    left: 64%;
+    top: 20%;
+    background: color-mix(in oklch,var(--fg) 14%,transparent);
+}

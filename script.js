@@ -413,6 +413,93 @@
     });
   }
 
+  const concepts = $("#concepts");
+  if (concepts) {
+    const cards = $$(".gal-card", concepts);
+    const count = $("[data-browse-count='concept']");
+    let active = 0;
+
+    const selectConcept = (index) => {
+      cards[active].removeAttribute("aria-current");
+      active = (index + cards.length) % cards.length;
+      cards[active].setAttribute("aria-current", "true");
+      count.textContent = `${String(active + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
+    };
+
+    const moveConcept = (offset) => {
+      selectConcept(active + offset);
+      concepts.scrollLeft = cards[active].offsetLeft;
+    };
+    $("[data-browse='concept-prev']").addEventListener("click", () => moveConcept(-1));
+    $("[data-browse='concept-next']").addEventListener("click", () => moveConcept(1));
+    concepts.addEventListener("scroll", () => {
+      const nearest = cards.reduce((best, card, index) =>
+        Math.abs(card.offsetLeft - concepts.scrollLeft) < Math.abs(cards[best].offsetLeft - concepts.scrollLeft) ? index : best, 0);
+      selectConcept(nearest);
+    }, { passive: true });
+    cards.forEach((card, index) => card.addEventListener("focus", () => selectConcept(index)));
+    selectConcept(0);
+  }
+
+  const team = $(".team-browser");
+  if (team) {
+    const tabList = $("[aria-label='Office teams']");
+    const tabs = $$("[role='tab']", tabList);
+    const panels = $$(".team-rail", team);
+    let pinned = 0;
+    let active = 0;
+
+    const showTeam = (index) => {
+      active = index;
+      tabs.forEach((tab, tabIndex) => {
+        const selected = index === tabIndex;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[tabIndex].hidden = !selected;
+      });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") showTeam(index);
+      });
+      tab.addEventListener("click", () => showTeam(pinned = index));
+      tab.addEventListener("keydown", (event) => {
+        let next;
+        if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        else if (event.key === "ArrowLeft" || event.key === "ArrowRight") next = (index + 1) % tabs.length;
+        else return;
+        event.preventDefault();
+        showTeam(pinned = next);
+        tabs[next].focus();
+      });
+    });
+    tabList.addEventListener("pointerleave", () => showTeam(pinned));
+
+    const moveProfile = (direction) => {
+      const panel = panels[active];
+      const step = panel.firstElementChild.offsetWidth;
+      panel.scrollBy({ left: direction * step, behavior: reduceMotion ? "instant" : "smooth" });
+    };
+    $("[data-browse='profile-prev']", team).addEventListener("click", () => moveProfile(-1));
+    $("[data-browse='profile-next']", team).addEventListener("click", () => moveProfile(1));
+  }
+
+  const sculptureButton = $("[data-sculpture-open]");
+  sculptureButton?.addEventListener("click", async () => {
+    sculptureButton.disabled = true;
+    try {
+      const { openSculpture } = await import("./sculpture.js");
+      await openSculpture();
+    } catch (error) {
+      console.error("Could not open the sculpture viewer.", error);
+      sculptureButton.textContent = "Retry 3D sculpture";
+    } finally {
+      sculptureButton.disabled = false;
+    }
+  });
+
   /* 3-step project inquiry form */
   const inquiryForm = $("#inquiryForm");
   if (inquiryForm) {
@@ -421,6 +508,7 @@
     const titleEl = $("[data-form-title]", inquiryForm);
     const backBtn = $("[data-form-back]", inquiryForm);
     const nextBtn = $("[data-form-next]", inquiryForm);
+    const emailBtn = $("[data-form-email]", inquiryForm);
     const statusEl = $("[data-form-status]", inquiryForm);
     let current = 0;
 
@@ -430,6 +518,7 @@
       if (titleEl) titleEl.textContent = steps[current]?.dataset.stepTitle || "";
       if (backBtn) backBtn.hidden = current === 0;
       if (nextBtn) nextBtn.textContent = current === steps.length - 1 ? "Save project brief ↗" : "Next step ↗";
+      if (emailBtn) emailBtn.hidden = current !== steps.length - 1;
     };
 
     backBtn?.addEventListener("click", () => {
@@ -445,7 +534,13 @@
       const activeSet = steps[current];
       const fields = $$("input, select, textarea", activeSet || inquiryForm);
       for (const field of fields) {
-        if (!field.checkValidity()) {
+        if (!field.checkValidity() || (field.required && !field.value.trim())) {
+          if (statusEl && isHomePage) {
+            statusEl.textContent = field.type === "email"
+              ? "Enter a valid work email address."
+              : "Please complete every field in this step.";
+          }
+          field.focus();
           field.reportValidity();
           return;
         }
@@ -460,10 +555,48 @@
       }
 
       const data = Object.fromEntries(new FormData(inquiryForm).entries());
+      if (emailBtn && e.submitter === emailBtn) {
+        const note = [
+          `Name: ${data.name}`,
+          `Email: ${data.email}`,
+          `Company: ${data.company}`,
+          `Project type: ${data.project}`,
+          `Budget range: ${data.budget || "Prefer to discuss"}`,
+          "",
+          "What needs to change?",
+          data.description,
+        ].join("\r\n");
+        window.location.href = `mailto:info@stratonally.com?subject=Project%20Note&body=${encodeURIComponent(note)}`;
+        return;
+      }
       try {
         localStorage.setItem("stratonally_brief", JSON.stringify({ ...data, savedAt: new Date().toISOString() }));
       } catch (err) {
         /* ignore storage errors */
+      }
+      if (isHomePage) {
+        const brief = [
+          "STRATON ALLY — PROJECT BRIEF",
+          "",
+          `Name: ${data.name}`,
+          `Email: ${data.email}`,
+          `Company: ${data.company}`,
+          `Project: ${data.project}`,
+          "",
+          data.description,
+          "",
+          "Saved locally. This brief has not been sent.",
+        ].join("\n");
+        const url = URL.createObjectURL(new Blob([brief], { type: "text/plain;charset=utf-8" }));
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "straton-ally-project-brief.txt";
+        document.body.append(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+        if (statusEl) statusEl.textContent = "Your brief is ready to download. Your details remain here for edits.";
+        return;
       }
       if (statusEl) {
         statusEl.textContent = `Brief saved for ${data.name || "your team"}. Email info@stratonally.com or call +1 (213) 993-0155 to review it together.`;
@@ -478,7 +611,7 @@
      --------------------------------------------------------- */
   const mediaCards = $$(".row, .work-card, .chapter, .reel-card");
 
-  (isHomePage ? mediaCards : []).forEach((card) => {
+  mediaCards.forEach((card) => {
     const video = $("video", card);
     if (!video) return;
     video.muted = true;
@@ -683,7 +816,7 @@
         if (!entry.isIntersecting) return;
         const v = entry.target;
         v.preload = "metadata";
-        if (v.readyState === 0) v.load();
+        if (v.paused && v.readyState === 0) v.load();
         preloadObserver.unobserve(v);
       });
     },

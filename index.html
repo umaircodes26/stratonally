@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="preload" href="assets/fonts/OverusedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261208">
+<link rel="stylesheet" href="styles.css?v=20261208-content">
 </head>
 <body class="home-page gal-page">
 
@@ -93,6 +93,7 @@
       <div class="gal-meta-row">
         <a class="arrow-link" href="#contact"><span>Build something that matters</span><span class="arw" aria-hidden="true">↗</span></a>
         <a class="arrow-link gal-scroll-cue" href="#about"><span class="arw" aria-hidden="true">↓</span><span>Scroll to discover</span></a>
+        <button class="gal-share mono" type="button" data-sculpture-open aria-haspopup="dialog">Explore the 3D sculpture</button>
         <button class="gal-share mono" type="button" id="galShare">Share</button>
         <span class="mono">Precision in the details. Purpose in the bigger picture.</span>
       </div>
@@ -163,10 +164,18 @@
       <h2 class="gal-word gal-word--md display" id="galCapabilitiesIndex"><span class="split" data-split>Six disciplines, one delivery team.</span></h2>
     </div>
 
+    <nav class="capability-links" aria-label="Browse core capabilities">
+      <a class="tag" href="#capability-1">Website Development</a>
+      <a class="tag" href="#capability-2">Web Applications</a>
+      <a class="tag" href="#capability-3">Mobile Applications</a>
+      <a class="tag" href="#capability-4">ERP Solutions</a>
+      <a class="tag" href="#capability-5">CRM Systems</a>
+      <a class="tag" href="#capability-6">HRM Platforms</a>
+    </nav>
     <div class="gal-cards">
-      <a class="gal-card reveal" href="services.html">
+      <a class="gal-card reveal" id="capability-1" href="services.html">
         <div class="gal-card-bar"><span></span><span></span><span></span><em>01 / Website Development</em></div>
-        <div class="gal-card-media"><video muted loop playsinline preload="none" poster="assets/office.jpg"><source src="assets/videos/website.mp4" type="video/mp4"></video></div>
+        <div class="gal-card-media"><video muted loop playsinline preload="none" poster="assets/videos/website.webp"><source src="assets/videos/website.mp4" type="video/mp4"></video></div>
         <div class="gal-card-body">
           <div class="gal-card-head"><h3>Website Development</h3><span class="mono">01</span></div>
           <p>Corporate websites, marketing systems, e-commerce and content platforms engineered for speed, governance and conversion quality.</p>
@@ -174,52 +183,52 @@
         </div>
       </a>
 
-      <a class="gal-card reveal" href="services.html">
+      <a class="gal-card reveal" id="capability-2" href="services.html">
         <div class="gal-card-bar"><span></span><span></span><span></span><em>02 / Web Applications</em></div>
-        <div class="gal-card-media"><video muted loop playsinline preload="none" poster="assets/office.jpg"><source src="assets/videos/webapp.mp4" type="video/mp4"></video></div>
+        <div class="gal-card-media"><video muted loop playsinline preload="none" poster="assets/videos/webapp.webp"><source src="assets/videos/webapp.mp4" type="video/mp4"></video></div>
         <div class="gal-card-body">
           <div class="gal-card-head"><h3>Web Applications</h3><span class="mono">02</span></div>
-          <p>Custom portals, SaaS products and operational web software built for reliability, speed and scale.</p>
+          <p>SaaS products, portals, dashboards and internal systems shaped around workflow, roles, permissions and data.</p>
           <ul class="gal-tag-list"><li>SaaS</li><li>Dashboards</li><li>Customer portals</li><li>API integrations</li><li>React</li><li>Next.js</li><li>Node.js</li></ul>
         </div>
       </a>
 
-      <a class="gal-card reveal" href="services.html">
+      <a class="gal-card reveal" id="capability-3" href="services.html">
         <div class="gal-card-bar"><span></span><span></span><span></span><em>03 / Mobile Applications</em></div>
-        <div class="gal-card-media"><video muted loop playsinline preload="none" poster="assets/office.jpg"><source src="assets/videos/mobile.mp4" type="video/mp4"></video></div>
+        <div class="gal-card-media"><video muted loop playsinline preload="none" poster="assets/videos/mobile.webp"><source src="assets/videos/mobile.mp4" type="video/mp4"></video></div>
         <div class="gal-card-body">
           <div class="gal-card-head"><h3>Mobile Applications</h3><span class="mono">03</span></div>
-          <p>Cross-platform and native-grade mobile apps with secure authentication, API integration and scalable release paths.</p>
+          <p>Cross-platform mobile products with authentication, real-time data, scalable APIs and clear release operations.</p>
           <ul class="gal-tag-list"><li>iOS</li><li>Android</li><li>React Native</li><li>Flutter</li></ul>
         </div>
       </a>
 
-      <a class="gal-card reveal" href="services.html">
+      <a class="gal-card reveal" id="capability-4" href="services.html">
         <div class="gal-card-bar"><span></span><span></span><span></span><em>04 / ERP Solutions</em></div>
-        <div class="gal-card-media"><video muted loop playsinline preload="none" poster="assets/office.jpg"><source src="assets/videos/erp.mp4" type="video/mp4"></video></div>
+        <div class="gal-card-media"><video muted loop playsinline preload="none" poster="assets/videos/erp.webp"><source src="assets/videos/erp.mp4" type="video/mp4"></video></div>
         <div class="gal-card-body">
           <div class="gal-card-head"><h3>ERP Solutions</h3><span class="mono">04</span></div>
-          <p>Connected operational platforms unifying finance, inventory, procurement and multi-team workflows.</p>
+          <p>Finance, procurement, inventory, operations and reporting systems that connect organizational work.</p>
           <ul class="gal-tag-list"><li>Finance</li><li>Inventory</li><li>Procurement</li><li>Reporting</li><li>Operations</li><li>Approvals</li></ul>
         </div>
       </a>
 
-      <a class="gal-card reveal" href="services.html">
+      <a class="gal-card reveal" id="capability-5" href="services.html">
         <div class="gal-card-bar"><span></span><span></span><span></span><em>05 / CRM Systems</em></div>
-        <div class="gal-card-media"><video muted loop playsinline preload="none" poster="assets/office.jpg"><source src="assets/videos/crm.mp4" type="video/mp4"></video></div>
+        <div class="gal-card-media"><video muted loop playsinline preload="none" poster="assets/videos/crm.webp"><source src="assets/videos/crm.mp4" type="video/mp4"></video></div>
         <div class="gal-card-body">
           <div class="gal-card-head"><h3>CRM Systems</h3><span class="mono">05</span></div>
-          <p>Pipeline visibility, customer lifecycle automation and revenue reporting tailored to your sales process.</p>
+          <p>Lead management, pipelines, customer records, communication history, automation and analytics.</p>
           <ul class="gal-tag-list"><li>Pipelines</li><li>Automation</li><li>Analytics</li><li>Integrations</li></ul>
         </div>
       </a>
 
-      <a class="gal-card reveal" href="services.html">
+      <a class="gal-card reveal" id="capability-6" href="services.html">
         <div class="gal-card-bar"><span></span><span></span><span></span><em>06 / HRM Platforms</em></div>
-        <div class="gal-card-media"><video muted loop playsinline preload="none" poster="assets/office.jpg"><source src="assets/videos/hrm.mp4" type="video/mp4"></video></div>
+        <div class="gal-card-media"><video muted loop playsinline preload="none" poster="assets/videos/hrm.webp"><source src="assets/videos/hrm.mp4" type="video/mp4"></video></div>
         <div class="gal-card-body">
           <div class="gal-card-head"><h3>HRM Platforms</h3><span class="mono">06</span></div>
-          <p>People operations, attendance, payroll workflows and role-based governance in one structured system.</p>
+          <p>Employee records, attendance, payroll, leave, approvals and workforce administration.</p>
           <ul class="gal-tag-list"><li>Attendance</li><li>Payroll</li><li>Approvals</li><li>Workforce data</li><li>HR Ops</li><li>Governance</li></ul>
         </div>
       </a>
@@ -277,19 +286,25 @@
       <h2 class="gal-word gal-word--md display" id="galWorkIndex"><span class="split" data-split>A few possibilities. A bigger perspective.</span></h2>
     </div>
 
-    <div class="gal-cards">
+    <div class="gal-cards concept-cards" id="concepts">
       <a class="gal-card reveal" href="#contact">
         <div class="gal-card-bar"><span></span><span></span><span></span><em>01 / Product Platform</em></div>
-        <div class="gal-card-media"><video muted loop playsinline preload="none" poster="assets/videos/state/state.jpg"><source src="assets/videos/state/state.mp4" type="video/mp4"></video></div>
+        <div class="gal-card-media concept-media concept-media--banking">
+          <span class="concept-orbit" aria-hidden="true"></span>
+          <span class="concept-lettering" aria-hidden="true">neo.</span>
+        </div>
         <div class="gal-card-body">
           <div class="gal-card-head"><h3>Neo Banking Platform</h3><span class="mono">Concept study</span></div>
-          <p>A clearer relationship with money — structured around clarity, speed and trust.</p>
+          <p>A clearer relationship with money. Structured around clarity, speed and trust.</p>
         </div>
       </a>
 
       <a class="gal-card reveal" href="#contact">
         <div class="gal-card-bar"><span></span><span></span><span></span><em>02 / Operations</em></div>
-        <div class="gal-card-media"><video muted loop playsinline preload="none" poster="assets/videos/state/terrain-02.jpg"><source src="assets/videos/state/terrain-02.mp4" type="video/mp4"></video></div>
+        <div class="gal-card-media concept-media concept-media--operations">
+          <span class="concept-tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="concept-lettering" aria-hidden="true">All systems.<br>One place.</span>
+        </div>
         <div class="gal-card-body">
           <div class="gal-card-head"><h3>ERP Command Hub</h3><span class="mono">Concept study</span></div>
           <p>All systems. One place. Unified operational visibility across departments.</p>
@@ -298,13 +313,22 @@
 
       <a class="gal-card reveal" href="#contact">
         <div class="gal-card-bar"><span></span><span></span><span></span><em>03 / Commerce</em></div>
-        <div class="gal-card-media"><video muted loop playsinline preload="none" poster="assets/videos/state/websites.jpg"><source src="assets/videos/state/websites.mp4" type="video/mp4"></video></div>
+        <div class="gal-card-media concept-media concept-media--commerce">
+          <span class="concept-arrow" aria-hidden="true">↗</span>
+          <span class="concept-lettering" aria-hidden="true">Connected<br>commerce.</span>
+        </div>
         <div class="gal-card-body">
           <div class="gal-card-head"><h3>Omnichannel Commerce Suite</h3><span class="mono">Concept study</span></div>
-          <p>Connected commerce — unified storefronts, inventory and fulfillment.</p>
+          <p>Connected commerce. Unified storefronts, inventory and fulfillment.</p>
         </div>
       </a>
     </div>
+    <div class="work-nav content-controls" role="group" aria-label="Explore the possibilities">
+      <button type="button" data-browse="concept-prev" aria-label="Previous concept">←</button>
+      <span class="work-count" data-browse-count="concept" aria-live="polite">01 / 03</span>
+      <button type="button" data-browse="concept-next" aria-label="Next concept">→</button>
+    </div>
+    <p class="mono concept-instruction">Explore the possibilities</p>
   </section>
 
   <!-- 05 / HOW WORK MOVES (Process) -->
@@ -492,7 +516,7 @@
 <footer class="site-footer">
   <div class="footer-top">
     <div class="footer-brand">
-      <img src="assets/logo.png" alt="Straton Ally" width="150" height="38" loading="lazy" decoding="async">
+      <a href="#top" aria-label="Straton Ally home"><img src="assets/logo.png" alt="Straton Ally" width="150" height="38" loading="lazy" decoding="async"></a>
       <p>Strategy. Design. Engineering. Technology partner for websites, applications and connected systems.</p>
     </div>
 
@@ -552,7 +576,8 @@
   </div>
 </footer>
 
-<script src="script.js?v=202612041610"></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js"}}</script>
+<script src="script.js?v=20261208-content"></script>
 <script src="gallery.js?v=202612041610"></script>
 </body>
 </html>
